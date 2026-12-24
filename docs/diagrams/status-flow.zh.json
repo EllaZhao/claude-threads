@@ -1,0 +1,306 @@
+{
+  "version": "1.0",
+  "id": "status-flow",
+  "title": "每轮结束时，问题均有报告或标记为「无结果」",
+  "description": "问题的存储状态，以及触发状态转换的事件。",
+  "kind": "card-flow",
+  "direction": "TB",
+  "layout": {
+    "nodeWidth": 192,
+    "nodeSpacing": 40,
+    "layerSpacing": 60
+  },
+  "views": [
+    {
+      "id": "main",
+      "title": "每轮结束时，问题均有报告或标记为「无结果」",
+      "order": 0,
+      "purpose": "哪些事件触发问题的状态转换？",
+      "profile": "runtime-flow",
+      "direction": "TB",
+      "laneMode": "badges-only",
+      "include": {
+        "nodes": [
+          "queued",
+          "working",
+          "background",
+          "waiting",
+          "miss",
+          "finished",
+          "resolved"
+        ],
+        "edges": [
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ]
+      },
+      "target": {
+        "width": 940,
+        "preferredAspectRatio": 1.1,
+        "maxAspectRatio": 3,
+        "minRenderedFontSize": 12
+      },
+      "evidence": [
+        "docs/architecture.md"
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "active",
+      "label": "进行中",
+      "order": 0,
+      "tone": "cat-1",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "due",
+      "label": "待处理",
+      "order": 1,
+      "tone": "cat-4",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "done",
+      "label": "已完成",
+      "order": 2,
+      "tone": "cat-6",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "arch",
+      "label": "已归档",
+      "order": 3,
+      "tone": "neutral",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "queued",
+      "label": "排队中",
+      "lane": "active",
+      "order": 0,
+      "status": "current",
+      "role": "service",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "queued：尚未送达"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "working",
+      "label": "进行中",
+      "lane": "active",
+      "order": 1,
+      "status": "current",
+      "role": "service",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "working：处理中"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "background",
+      "label": "后台运行",
+      "lane": "active",
+      "order": 2,
+      "status": "current",
+      "role": "service",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "background：轮次外执行"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "waiting",
+      "label": "待回答",
+      "lane": "due",
+      "order": 3,
+      "status": "current",
+      "role": "decision",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "waiting：需要决策"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "miss",
+      "label": "无结果",
+      "lane": "due",
+      "order": 4,
+      "status": "current",
+      "role": "decision",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "miss：本轮未报告"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "finished",
+      "label": "已完成",
+      "lane": "done",
+      "order": 5,
+      "status": "current",
+      "role": "artifact",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "done：已有结果"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "resolved",
+      "label": "已归档",
+      "lane": "arch",
+      "order": 6,
+      "status": "current",
+      "role": "store",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "resolved：手动设置"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "queued",
+      "to": "working",
+      "type": "sync",
+      "label": "送达",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "working",
+      "to": "background",
+      "type": "governed-write",
+      "label": "报告",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "working",
+      "to": "waiting",
+      "type": "governed-write",
+      "label": "报告",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "working",
+      "to": "finished",
+      "type": "governed-write",
+      "label": "报告",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "working",
+      "to": "miss",
+      "type": "decision",
+      "label": "本轮结束",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e6",
+      "from": "waiting",
+      "to": "queued",
+      "type": "async",
+      "label": "回复",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "e7",
+      "from": "miss",
+      "to": "queued",
+      "type": "async",
+      "label": "询问结果",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "e8",
+      "from": "finished",
+      "to": "resolved",
+      "type": "sync",
+      "label": "归档",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "e9",
+      "from": "resolved",
+      "to": "finished",
+      "type": "async",
+      "label": "取消归档",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    }
+  ]
+}

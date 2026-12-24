@@ -1,0 +1,11 @@
+{
+  "name": "claude-threads",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.3" },
+  "scripts": {
+    "check": "node scripts/check.mjs && node scripts/plugin-check.mjs",
+    "check:repo": "node scripts/check.mjs",
+    "setup:hooks": "git config --local core.hooksPath .githooks"
+  }
+}

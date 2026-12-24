@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 616" width="944" height="616" role="img" aria-label="每个会话运行独立的 mod 实例，仅通过本机存储交换数据" font-family="'Noto Sans SC Variable','Noto Sans SC',-apple-system,'Segoe UI','PingFang SC',sans-serif">
+<style>svg{--shell:#F9F9FB;--card:#FFFFFF;--panel:#F1F4F8;--line:#E3EAF1;--edge:#D9E2EC;--text:#1D2430;--soft:#3E4757;--flow:#606B7C;--user:#756208;--user-bg:#F3F0E1;--mod:#2863AB;--mod-bg:#E2EAF4;--ai:#3A732C;--ai-bg:#E7F0E5;--other:#7C3D96;--other-bg:#F0E7F4;--disk:#3E4757;--disk-bg:#E6EBF1;--alert:#A8480B;--alert-bg:#FFF3E4;--alert-edge:#E0A266}@media (prefers-color-scheme:dark){svg{--shell:#001C40;--card:#002453;--panel:#0B3266;--line:#1C3E6B;--edge:#2B5080;--text:#EEF4FC;--soft:#BFD0E5;--flow:#A3B3C9;--user:#CDB760;--user-bg:#19344F;--mod:#81B4F6;--mod-bg:#0D3466;--ai:#87C47A;--ai-bg:#0D3553;--other:#CFA8F2;--other-bg:#1E3266;--disk:#BFD0E5;--disk-bg:#143B6E;--alert:#F5B56B;--alert-bg:#3A3140;--alert-edge:#B9803F}}</style>
+<defs><marker id="architecture-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow)"/></marker><marker id="architecture-alert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--alert)"/></marker></defs>
+<rect width="944" height="616" rx="14" fill="var(--shell)"/>
+<text x="16" y="32" font-size="16" font-weight="600" text-anchor="start" fill="var(--text)">每个会话运行独立的 mod 实例，仅通过本机存储交换数据</text>
+<rect x="14" y="120" width="224" height="340" rx="10" fill="var(--panel)"/>
+<rect x="244" y="120" width="224" height="340" rx="10" fill="var(--panel)"/>
+<rect x="474" y="120" width="224" height="340" rx="10" fill="var(--panel)"/>
+<rect x="704" y="120" width="224" height="340" rx="10" fill="var(--panel)"/>
+<rect x="14" y="470" width="914" height="130" rx="10" fill="var(--panel)"/>
+<rect x="14" y="48" width="224" height="68" rx="8" fill="var(--user-bg)"/>
+<text x="126" y="78" font-size="14" font-weight="600" text-anchor="middle" fill="var(--user)">工程师</text>
+<text x="126" y="96" font-size="12" font-weight="400" text-anchor="middle" fill="var(--user)">提交、决策、查看结果</text>
+<rect x="244" y="48" width="224" height="68" rx="8" fill="var(--mod-bg)"/>
+<text x="356" y="78" font-size="14" font-weight="600" text-anchor="middle" fill="var(--mod)">threads mod</text>
+<text x="356" y="96" font-size="12" font-weight="400" text-anchor="middle" fill="var(--mod)">自动执行，规则固定</text>
+<rect x="474" y="48" width="224" height="68" rx="8" fill="var(--ai-bg)"/>
+<text x="586" y="78" font-size="14" font-weight="600" text-anchor="middle" fill="var(--ai)">AI (Claude)</text>
+<text x="586" y="96" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ai)">前台：主会话</text>
+<rect x="704" y="48" width="224" height="68" rx="8" fill="var(--other-bg)"/>
+<text x="816" y="78" font-size="14" font-weight="600" text-anchor="middle" fill="var(--other)">其他会话</text>
+<text x="816" y="96" font-size="12" font-weight="400" text-anchor="middle" fill="var(--other)">子会话、Side chat</text>
+<text x="26" y="492" font-size="12" font-weight="600" text-anchor="start" fill="var(--flow)">本机磁盘</text>
+<path d="M256 161L226 161" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M226 181L256 181" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M336 206L336 246" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M376 246L376 206" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M336 356L336 316" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M376 316L376 356" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M226 391L256 391" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M456 381L486 381" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M486 401L456 401" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M586 356L586 293Q586 281 598 281L716 281" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M746 316L746 506" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M846 426L846 506" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M486 541L408 541Q396 541 396 529L396 426" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<path d="M316 426L316 529Q316 541 304 541L226 541" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#architecture-flow)"/>
+<rect x="286" y="216" width="36" height="20" rx="6" fill="var(--card)"/>
+<text x="304" y="230" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">操作</text>
+<rect x="394" y="216" width="36" height="20" rx="6" fill="var(--card)"/>
+<text x="412" y="230" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">渲染</text>
+<rect x="286" y="326" width="36" height="20" rx="6" fill="var(--card)"/>
+<text x="304" y="340" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">事件</text>
+<rect x="394" y="326" width="48" height="20" rx="6" fill="var(--card)"/>
+<text x="418" y="340" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">新状态</text>
+<rect x="624" y="271" width="36" height="20" rx="6" fill="var(--card)"/>
+<text x="642" y="285" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">创建</text>
+<rect x="728" y="381" width="36" height="20" rx="6" fill="var(--card)"/>
+<text x="746" y="395" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">状态</text>
+<rect x="828" y="438" width="36" height="20" rx="6" fill="var(--card)"/>
+<text x="846" y="452" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">结果</text>
+<rect x="355.5" y="470" width="81" height="20" rx="6" fill="var(--card)"/>
+<text x="396" y="484" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">每 5 秒读取</text>
+<rect x="298" y="470" width="36" height="20" rx="6" fill="var(--card)"/>
+<text x="316" y="484" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">保存</text>
+<rect x="26" y="136" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="38" y="145" width="22" height="22" rx="6" fill="var(--user-bg)"/>
+<path transform="translate(49 156)" d="M-5 5Q0 -1 5 5M-2.5 -3.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" fill="none" stroke="var(--user)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="161" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">操作面板</text>
+<path d="M40 174H212" stroke="var(--line)"/>
+<text x="40" y="193" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">选择、回复、归档</text>
+<rect x="26" y="356" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="38" y="365" width="22" height="22" rx="6" fill="var(--user-bg)"/>
+<path transform="translate(49 376)" d="M-5 5Q0 -1 5 5M-2.5 -3.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" fill="none" stroke="var(--user)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="381" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">发送消息</text>
+<path d="M40 394H212" stroke="var(--line)"/>
+<text x="40" y="413" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">输入框、手机或网页</text>
+<rect x="256" y="136" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="268" y="145" width="22" height="22" rx="6" fill="var(--mod-bg)"/>
+<path transform="translate(279 156)" d="M-6 -5H6V5H-6ZM1.5 -5V5" fill="none" stroke="var(--mod)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="161" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">界面层</text>
+<path d="M270 174H442" stroke="var(--line)"/>
+<text x="270" y="193" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">面板、卡片、状态栏</text>
+<rect x="256" y="246" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="268" y="255" width="22" height="22" rx="6" fill="var(--mod-bg)"/>
+<path transform="translate(279 266)" d="M0 -6L6 0L0 6L-6 0Z" fill="none" stroke="var(--mod)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="271" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">状态模型</text>
+<path d="M270 284H442" stroke="var(--line)"/>
+<text x="270" y="303" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">计算每个问题的状态</text>
+<rect x="256" y="356" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="268" y="365" width="22" height="22" rx="6" fill="var(--mod-bg)"/>
+<path transform="translate(279 376)" d="M-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" fill="none" stroke="var(--mod)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="381" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">钩子与 report 工具</text>
+<path d="M270 394H442" stroke="var(--line)"/>
+<text x="270" y="413" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">事件、报告、定时读写</text>
+<rect x="486" y="356" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="498" y="365" width="22" height="22" rx="6" fill="var(--ai-bg)"/>
+<path transform="translate(509 376)" d="M0 -6Q0.8 -0.8 6 0Q0.8 0.8 0 6Q-0.8 0.8 -6 0Q-0.8 -0.8 0 -6Z" fill="none" stroke="var(--ai)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="381" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">处理并报告</text>
+<path d="M500 394H672" stroke="var(--line)"/>
+<text x="500" y="413" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">接收消息与附带指令</text>
+<rect x="716" y="246" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="728" y="255" width="22" height="22" rx="6" fill="var(--other-bg)"/>
+<path transform="translate(739 266)" d="M0 -6Q0.8 -0.8 6 0Q0.8 0.8 0 6Q-0.8 0.8 -6 0Q-0.8 -0.8 0 -6Z" fill="none" stroke="var(--other)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="758" y="271" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">子会话</text>
+<path d="M730 284H902" stroke="var(--line)"/>
+<text x="730" y="303" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">运行独立的 mod 实例</text>
+<rect x="776" y="356" width="140" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="788" y="365" width="22" height="22" rx="6" fill="var(--other-bg)"/>
+<path transform="translate(799 376)" d="M0 -6Q0.8 -0.8 6 0Q0.8 0.8 0 6Q-0.8 0.8 -6 0Q-0.8 -0.8 0 -6Z" fill="none" stroke="var(--other)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="818" y="381" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Side chat</text>
+<path d="M790 394H902" stroke="var(--line)"/>
+<text x="790" y="413" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">从副本初始化</text>
+<rect x="26" y="506" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="38" y="515" width="22" height="22" rx="6" fill="var(--disk-bg)"/>
+<path transform="translate(49 526)" d="M-4 -6H1L4 -3V6H-4ZM-1.5 0H1.5M-1.5 3H1.5" fill="none" stroke="var(--disk)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="531" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">会话记录</text>
+<path d="M40 544H212" stroke="var(--line)"/>
+<text x="40" y="563" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">保存问题列表，用于恢复</text>
+<rect x="486" y="506" width="430" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="498" y="515" width="22" height="22" rx="6" fill="var(--disk-bg)"/>
+<path transform="translate(509 526)" d="M-5 -4C-5 -6.5 5 -6.5 5 -4C5 -1.5 -5 -1.5 -5 -4V4C-5 6.5 5 6.5 5 4V-4" fill="none" stroke="var(--disk)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="531" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">共享存储</text>
+<path d="M500 544H902" stroke="var(--line)"/>
+<text x="500" y="563" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">在会话之间传递状态和结果，不含输入原文</text>
+</svg>

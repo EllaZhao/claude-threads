@@ -1,0 +1,18 @@
+# Written by Claude Code when it loads the mod
+.claude-plugin/types/
+.mcpb-cache/
+
+# Local Claude settings and worktrees
+.claude/
+.worktrees/
+
+# Dependencies, logs, editors, macOS
+node_modules/
+*.log
+*.swp
+*~
+.DS_Store
+.env*
+
+# Local task notes, never committed
+tasks/

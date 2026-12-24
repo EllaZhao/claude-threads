@@ -1,0 +1,6 @@
+#!/bin/sh
+# What is staged is checked first: it can differ from the files on disk.
+set -e
+node scripts/check.mjs --staged
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
+npm run --silent check

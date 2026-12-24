@@ -1,0 +1,228 @@
+{
+  "version": "1.0",
+  "id": "data-flow",
+  "title": "Typed text stays in the transcript of its own session",
+  "description": "Data kept in each location and data passed between sessions.",
+  "kind": "card-flow",
+  "direction": "TB",
+  "layout": {
+    "nodeWidth": 248,
+    "nodeSpacing": 44,
+    "layerSpacing": 60
+  },
+  "views": [
+    {
+      "id": "main",
+      "title": "Typed text stays in the transcript of its own session",
+      "order": 0,
+      "purpose": "Where is typed text stored?",
+      "profile": "runtime-flow",
+      "direction": "TB",
+      "laneMode": "badges-only",
+      "include": {
+        "nodes": [
+          "typed",
+          "report",
+          "state",
+          "transcript",
+          "fromkey",
+          "upkey"
+        ],
+        "edges": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      "target": {
+        "width": 940,
+        "preferredAspectRatio": 1.1,
+        "maxAspectRatio": 3,
+        "minRenderedFontSize": 12
+      },
+      "evidence": [
+        "docs/architecture.md"
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "in",
+      "label": "In",
+      "order": 0,
+      "tone": "cat-1",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "own",
+      "label": "Here",
+      "order": 1,
+      "tone": "cat-6",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "shared",
+      "label": "Store",
+      "order": 2,
+      "tone": "cat-4",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "typed",
+      "label": "User message",
+      "lane": "in",
+      "order": 0,
+      "status": "current",
+      "role": "actor",
+      "rows": [],
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "report",
+      "label": "Claude’s report",
+      "lane": "in",
+      "order": 1,
+      "status": "current",
+      "role": "external",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "title, note, options"
+        }
+      ],
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "state",
+      "label": "Engine state",
+      "lane": "in",
+      "order": 2,
+      "status": "current",
+      "role": "service",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "busy, waiting, idle, gone"
+        }
+      ],
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "transcript",
+      "label": "Transcript",
+      "lane": "own",
+      "order": 3,
+      "status": "current",
+      "role": "store",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "first 240 characters"
+        },
+        {
+          "kind": "note",
+          "text": "Claude’s note, options"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "fromkey",
+      "label": "Side chat",
+      "lane": "shared",
+      "order": 4,
+      "status": "current",
+      "role": "store",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "ids, status, time"
+        },
+        {
+          "kind": "note",
+          "text": "Claude’s note"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "upkey",
+      "label": "Started session",
+      "lane": "shared",
+      "order": 5,
+      "status": "current",
+      "role": "store",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "ids, state, type of wait, time"
+        },
+        {
+          "kind": "note",
+          "text": "no conversation text"
+        }
+      ],
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "typed",
+      "to": "transcript",
+      "type": "sync",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "report",
+      "to": "transcript",
+      "type": "governed-write",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "transcript",
+      "to": "fromkey",
+      "type": "governed-write",
+      "label": "typed text excluded",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "state",
+      "to": "upkey",
+      "type": "governed-write",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    }
+  ]
+}

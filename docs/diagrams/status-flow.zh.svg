@@ -1,0 +1,152 @@
+<svg data-svg-diagram="status-flow-main" viewBox="0 0 936 540" width="936" height="540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="每轮结束时，问题均有报告或标记为「无结果」" font-family="var(--font-sans)">
+  <title>每轮结束时，问题均有报告或标记为「无结果」</title>
+  <desc>问题的存储状态，以及触发状态转换的事件。</desc>
+  <!-- diagram-spec-id: status-flow -->
+  <!-- diagram-view-id: main -->
+  <!-- diagram-spec-sha256: 523556ccd4f45be9506ff405ca455752268080b8adb30eb09a7b11cbc087de40 -->
+  <!-- diagram-layout: tb-balanced-wrapped; aspect=1.733; rendered-min-font=12px -->
+  <!-- grid-cols: 24,40,256,275.2,488,720 -->
+  <!-- tokens: a143fc6ee33e3e71 -->
+  <style>svg[data-svg-diagram]{--c-card:#FFFFFF;--c-cat-1:#2E69B2;--c-cat-1-text:#2863AB;--c-cat-4:#A88F29;--c-cat-4-text:#756208;--c-cat-6:#559647;--c-cat-6-text:#3A732C;--c-line:#E3EAF1;--c-line-2:#D9E2EC;--c-panel:#F1F4F8;--c-shell:#F9F9FB;--c-text:#1D2430;--c-text-2:#3E4757;--c-text-3:#606B7C;--font-sans:'Noto Sans SC Variable', 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif}@media (prefers-color-scheme:dark){svg[data-svg-diagram]{--c-card:#002453;--c-cat-1:#5D94DA;--c-cat-1-text:#81B4F6;--c-cat-4:#AF973A;--c-cat-4-text:#CDB760;--c-cat-6:#5E9F50;--c-cat-6-text:#87C47A;--c-line:#1C3E6B;--c-line-2:#2B5080;--c-panel:#0B3266;--c-shell:#001C40;--c-text:#EEF4FC;--c-text-2:#BFD0E5;--c-text-3:#A3B3C9}}</style>
+  <defs>
+    <marker id="status-flow-main-async-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c-text-3)"/></marker>
+    <marker id="status-flow-main-decision-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c-cat-4-text)"/></marker>
+    <marker id="status-flow-main-governed-write-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c-cat-6-text)"/></marker>
+    <marker id="status-flow-main-sync-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c-text-3)"/></marker>
+  </defs>
+  <rect width="936" height="540" rx="14" fill="var(--c-shell)"/>
+  <text x="24" y="34" font-size="16" font-weight="600" fill="var(--c-text)">每轮结束时，问题均有报告或标记为「无结果」</text>
+  <g data-edge-id="e1" data-source="queued" data-target="working" data-edge-type="sync" data-edge-focus="false">
+    <path d="M 136,129 L 136,211.5 Q 136,223.5 148,223.5 L 275.2,223.5" fill="none" stroke="var(--c-text-3)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#status-flow-main-sync-arrow)"/>
+    <g data-edge-label-for="e1" data-label-placement="offset">
+      <rect x="188.6" y="197.5" width="34" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="205.6" y="211.5" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-text-3)">送达</text>
+    </g>
+  </g>
+  <g data-edge-id="e2" data-source="working" data-target="background" data-edge-type="governed-write" data-edge-focus="false">
+    <path d="M 352,258 L 352,318" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#status-flow-main-governed-write-arrow)"/>
+    <g data-edge-label-for="e2" data-label-placement="offset">
+      <rect x="358" y="278" width="34" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="375" y="292" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-6-text)">报告</text>
+    </g>
+  </g>
+  <g data-edge-id="e3" data-source="working" data-target="waiting" data-edge-type="governed-write" data-edge-focus="false">
+    <path d="M 467.2,223.5 L 690,223.5 Q 702,223.5 702,235.5 L 702,343.5 Q 702,352.5 711,352.5 L 720,352.5" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#status-flow-main-governed-write-arrow)"/>
+    <g data-edge-label-for="e3" data-label-placement="offset">
+      <rect x="567.6" y="197.5" width="34" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="584.6" y="211.5" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-6-text)">报告</text>
+    </g>
+  </g>
+  <g data-edge-id="e4" data-source="working" data-target="finished" data-edge-type="governed-write" data-edge-focus="false">
+    <path d="M 371.2,258 L 371.2,264 Q 371.2,276 383.2,276 L 458,276 Q 470,276 470,288 L 470,343.5 Q 470,352.5 479,352.5 L 488,352.5" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#status-flow-main-governed-write-arrow)"/>
+    <g data-edge-label-for="e4" data-label-placement="offset">
+      <rect x="403.6" y="282" width="34" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="420.6" y="296" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-6-text)">报告</text>
+    </g>
+  </g>
+  <g data-edge-id="e5" data-source="working" data-target="miss" data-edge-type="decision" data-edge-focus="false">
+    <path d="M 313.6,258 L 313.6,258 Q 313.6,268 303.6,268 L 164,268 Q 152,268 152,280 L 152,318" fill="none" stroke="var(--c-cat-4-text)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#status-flow-main-decision-arrow)"/>
+    <g data-edge-label-for="e5" data-label-placement="offset">
+      <rect x="203.8" y="242" width="58" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="232.8" y="256" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">本轮结束</text>
+    </g>
+  </g>
+  <g data-edge-id="e6" data-source="waiting" data-target="queued" data-edge-type="async" data-edge-focus="false">
+    <path d="M 816,318 L 816,106.5 Q 816,94.5 804,94.5 L 232,94.5" fill="none" stroke="var(--c-text-3)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#status-flow-main-async-arrow)"/>
+    <g data-edge-label-for="e6" data-label-placement="offset">
+      <rect x="507" y="68.5" width="34" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="524" y="82.5" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-text-3)">回复</text>
+    </g>
+  </g>
+  <g data-edge-id="e7" data-source="miss" data-target="queued" data-edge-type="async" data-edge-focus="false">
+    <path d="M 88,318 L 88,129" fill="none" stroke="var(--c-text-3)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#status-flow-main-async-arrow)"/>
+    <g data-edge-label-for="e7" data-label-placement="offset">
+      <rect x="24" y="213.5" width="58" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="53" y="227.5" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-text-3)">询问结果</text>
+    </g>
+  </g>
+  <g data-edge-id="e8" data-source="finished" data-target="resolved" data-edge-type="sync" data-edge-focus="false">
+    <path d="M 552,387 L 552,447" fill="none" stroke="var(--c-text-3)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#status-flow-main-sync-arrow)"/>
+    <g data-edge-label-for="e8" data-label-placement="offset">
+      <rect x="558" y="407" width="34" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="575" y="421" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-text-3)">归档</text>
+    </g>
+  </g>
+  <g data-edge-id="e9" data-source="resolved" data-target="finished" data-edge-type="async" data-edge-focus="false">
+    <path d="M 616,447 L 616,387" fill="none" stroke="var(--c-text-3)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#status-flow-main-async-arrow)"/>
+    <g data-edge-label-for="e9" data-label-placement="offset">
+      <rect x="622" y="407" width="58" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="651" y="421" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-text-3)">取消归档</text>
+    </g>
+  </g>
+  <g data-node-id="queued" data-node-kind="stage" data-node-role="service" data-node-status="current" data-node-lane="active" data-node-emphasis="normal">
+    <rect x="40" y="60" width="192" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="52" y="71" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <circle cx="63" cy="82" r="4" fill="none" stroke="var(--c-cat-1-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="82" y="87" font-size="14" font-weight="600" fill="var(--c-text)">排队中</text>
+    <rect x="170" y="72" width="52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <text x="196" y="86" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-1-text)">进行中</text>
+    <line x1="54" y1="96" x2="218" y2="96" stroke="var(--c-line)"/>
+    <text x="54" y="115" font-size="12" font-weight="400" fill="var(--c-text-2)">queued：尚未送达</text>
+  </g>
+  <g data-node-id="working" data-node-kind="stage" data-node-role="service" data-node-status="current" data-node-lane="active" data-node-emphasis="normal">
+    <rect x="275.2" y="189" width="192" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="287.2" y="200" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <circle cx="298.2" cy="211" r="4" fill="none" stroke="var(--c-cat-1-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="317.2" y="216" font-size="14" font-weight="600" fill="var(--c-text)">进行中</text>
+    <rect x="405.2" y="201" width="52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <text x="431.2" y="215" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-1-text)">进行中</text>
+    <line x1="289.2" y1="225" x2="453.2" y2="225" stroke="var(--c-line)"/>
+    <text x="289.2" y="244" font-size="12" font-weight="400" fill="var(--c-text-2)">working：处理中</text>
+  </g>
+  <g data-node-id="background" data-node-kind="stage" data-node-role="service" data-node-status="current" data-node-lane="active" data-node-emphasis="normal">
+    <rect x="256" y="318" width="192" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="268" y="329" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <circle cx="279" cy="340" r="4" fill="none" stroke="var(--c-cat-1-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="298" y="345" font-size="14" font-weight="600" fill="var(--c-text)">后台运行</text>
+    <rect x="386" y="330" width="52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <text x="412" y="344" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-1-text)">进行中</text>
+    <line x1="270" y1="354" x2="434" y2="354" stroke="var(--c-line)"/>
+    <text x="270" y="373" font-size="12" font-weight="400" fill="var(--c-text-2)">background：轮次外执行</text>
+  </g>
+  <g data-node-id="waiting" data-node-kind="stage" data-node-role="decision" data-node-status="current" data-node-lane="due" data-node-emphasis="normal">
+    <rect x="720" y="318" width="192" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="732" y="329" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <path d="M 743,334 L 749,340 L 743,346 L 737,340 Z" fill="none" stroke="var(--c-cat-4-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="762" y="345" font-size="14" font-weight="600" fill="var(--c-text)">待回答</text>
+    <rect x="850" y="330" width="52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <text x="876" y="344" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">待处理</text>
+    <line x1="734" y1="354" x2="898" y2="354" stroke="var(--c-line)"/>
+    <text x="734" y="373" font-size="12" font-weight="400" fill="var(--c-text-2)">waiting：需要决策</text>
+  </g>
+  <g data-node-id="miss" data-node-kind="stage" data-node-role="decision" data-node-status="current" data-node-lane="due" data-node-emphasis="normal">
+    <rect x="24" y="318" width="192" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="36" y="329" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <path d="M 47,334 L 53,340 L 47,346 L 41,340 Z" fill="none" stroke="var(--c-cat-4-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="66" y="345" font-size="14" font-weight="600" fill="var(--c-text)">无结果</text>
+    <rect x="154" y="330" width="52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <text x="180" y="344" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">待处理</text>
+    <line x1="38" y1="354" x2="202" y2="354" stroke="var(--c-line)"/>
+    <text x="38" y="373" font-size="12" font-weight="400" fill="var(--c-text-2)">miss：本轮未报告</text>
+  </g>
+  <g data-node-id="finished" data-node-kind="stage" data-node-role="artifact" data-node-status="current" data-node-lane="done" data-node-emphasis="normal">
+    <rect x="488" y="318" width="192" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="500" y="329" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-6) 14%, var(--c-card))"/>
+    <path d="M 507,334 H 512 L 515,337 V 346 H 507 Z M 509.5,340 H 512.5 M 509.5,343 H 512.5" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="530" y="345" font-size="14" font-weight="600" fill="var(--c-text)">已完成</text>
+    <rect x="618" y="330" width="52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-6) 14%, var(--c-card))"/>
+    <text x="644" y="344" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-6-text)">已完成</text>
+    <line x1="502" y1="354" x2="666" y2="354" stroke="var(--c-line)"/>
+    <text x="502" y="373" font-size="12" font-weight="400" fill="var(--c-text-2)">done：已有结果</text>
+  </g>
+  <g data-node-id="resolved" data-node-kind="stage" data-node-role="store" data-node-status="current" data-node-lane="arch" data-node-emphasis="normal">
+    <rect x="488" y="447" width="192" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="500" y="458" width="22" height="22" rx="6" fill="var(--c-panel)"/>
+    <path d="M 506,465 C 506,462.5 516,462.5 516,465 C 516,467.5 506,467.5 506,465 V 473 C 506,475.5 516,475.5 516,473 V 465" fill="none" stroke="var(--c-text-2)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="530" y="474" font-size="14" font-weight="600" fill="var(--c-text)">已归档</text>
+    <rect x="618" y="459" width="52" height="20" rx="10" fill="var(--c-panel)"/>
+    <text x="644" y="473" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-text-2)">已归档</text>
+    <line x1="502" y1="483" x2="666" y2="483" stroke="var(--c-line)"/>
+    <text x="502" y="502" font-size="12" font-weight="400" fill="var(--c-text-2)">resolved：手动设置</text>
+  </g>
+</svg>

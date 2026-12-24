@@ -1,0 +1,12 @@
+{
+  "name": "claude-threads",
+  "owner": { "name": "EllaZhao" },
+  "description": "The threads mod for Claude Code: a side pane that tracks every question in a conversation.",
+  "plugins": [
+    {
+      "name": "threads",
+      "source": "./",
+      "description": "Tracks every question asked in one conversation in a side pane, and follows the sessions started for them."
+    }
+  ]
+}

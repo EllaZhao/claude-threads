@@ -1,0 +1,72 @@
+{
+  "id": "core-flow",
+  "title": {"en": "Responsibilities of the engineer, the mod and the AI", "zh": "工程师、mod 与 AI 的职责分工"},
+  "margin": 16,
+  "width": 1000,
+  "height": 690,
+  "panels": [
+    {"x": 72, "y": 120, "w": 224, "h": 524},
+    {"x": 302, "y": 120, "w": 224, "h": 524},
+    {"x": 532, "y": 120, "w": 224, "h": 524},
+    {"x": 762, "y": 120, "w": 224, "h": 524}
+  ],
+  "heads": [
+    {"x": 72, "y": 48, "w": 224, "h": 68, "tone": "user", "name": {"en": "Engineer", "zh": "工程师"}, "sub": {"en": "submits, decides, reviews", "zh": "提交、决策、查看结果"}},
+    {"x": 302, "y": 48, "w": 224, "h": 68, "tone": "mod", "name": "threads mod", "sub": {"en": "automated, by fixed rules", "zh": "自动执行，规则固定"}},
+    {"x": 532, "y": 48, "w": 454, "h": 30, "tone": "ai", "name": "AI (Claude)"},
+    {"x": 532, "y": 82, "w": 224, "h": 34, "tone": "ai", "name": {"en": "Foreground (main)", "zh": "前台：主会话"}},
+    {"x": 762, "y": 82, "w": 224, "h": 34, "tone": "other", "name": {"en": "Background (started)", "zh": "后台：子会话"}}
+  ],
+  "rules": [
+    {"x": 16, "y": 224, "w": 970},
+    {"x": 16, "y": 324, "w": 970},
+    {"x": 16, "y": 424, "w": 970},
+    {"x": 16, "y": 544, "w": 970}
+  ],
+  "rows": [
+    {"x": 16, "y": 178, "name": {"en": "Submit", "zh": "提交"}},
+    {"x": 16, "y": 278, "name": {"en": "Execute", "zh": "执行"}},
+    {"x": 16, "y": 378, "name": {"en": "Report", "zh": "报告"}},
+    {"x": 16, "y": 488, "name": {"en": "Alert", "zh": "提醒"}},
+    {"x": 16, "y": 598, "name": {"en": "Resume", "zh": "恢复"}}
+  ],
+  "cards": [
+    {"x": 84, "y": 139, "tone": "user", "icon": "person", "name": {"en": "Submit a question", "zh": "提交问题"}, "text": {"en": "more at any time", "zh": "可随时追加"}},
+    {"x": 314, "y": 139, "tone": "mod", "icon": "pane", "name": {"en": "Create a record", "zh": "创建记录"}, "text": {"en": "status: 排队中 (queued)", "zh": "状态：排队中"}},
+    {"x": 544, "y": 139, "tone": "ai", "icon": "ai", "name": {"en": "Identify, process", "zh": "识别并处理"}, "text": {"en": "match to a question", "zh": "判断消息所属的问题"}},
+    {"x": 774, "y": 239, "tone": "other", "icon": "ai", "name": {"en": "Execute separately", "zh": "独立执行"}, "text": {"en": "main session stays free", "zh": "不占用主会话"}},
+    {"x": 544, "y": 339, "tone": "ai", "icon": "page", "name": {"en": "Report status", "zh": "报告状态"}, "text": {"en": "progress, result, question", "zh": "进展、结果或提问"}},
+    {"x": 314, "y": 339, "tone": "mod", "icon": "pane", "name": {"en": "Update the list", "zh": "更新列表"}, "text": {"en": "no alert", "zh": "不触发提醒"}},
+    {"x": 84, "y": 339, "tone": "user", "icon": "person", "name": {"en": "Review results", "zh": "查看结果"}, "text": {"en": "read and archive", "zh": "查阅并归档"}},
+    {"x": 314, "y": 449, "tone": "mod", "icon": "bell", "name": {"en": "Raise an alert", "zh": "发出提醒"}, "text": {"en": "top of list, status bar", "zh": "列表置顶，状态栏计数"}, "hot": true},
+    {"x": 84, "y": 449, "tone": "user", "icon": "decision", "name": {"en": "Decide, approve", "zh": "决策与授权"}, "text": {"en": "reply, ask or approve", "zh": "选择、回复、询问或授权"}, "hot": true},
+    {"x": 544, "y": 559, "tone": "ai", "icon": "ai", "name": {"en": "Resume execution", "zh": "恢复执行"}, "text": {"en": "Pane replies: main session. Approvals: started session.", "zh": "面板回复由前台处理；授权与回答在对应子会话中完成"}, "w": 430}
+  ],
+  "lines": [
+    {"points": [[284, 174], [314, 174]]},
+    {"points": [[514, 174], [544, 174]]},
+    {"points": [[744, 174], [874, 174], [874, 239]]},
+    {"points": [[644, 209], [644, 339]]},
+    {"points": [[824, 309], [824, 374], [744, 374]]},
+    {"points": [[544, 374], [514, 374]]},
+    {"points": [[314, 374], [284, 374]], "dashed": true},
+    {"points": [[584, 209], [584, 224], [529, 224], [529, 466], [514, 466]], "hot": true},
+    {"points": [[644, 409], [644, 484], [514, 484]], "hot": true},
+    {"points": [[924, 309], [924, 502], [514, 502]], "hot": true},
+    {"points": [[314, 484], [284, 484]], "hot": true},
+    {"points": [[184, 519], [184, 594], [544, 594]]}
+  ],
+  "labels": [
+    {"x": 808, "y": 174, "text": {"en": "delegate", "zh": "分派独立任务"}},
+    {"x": 824, "y": 342, "text": {"en": "turn result", "zh": "返回本轮结果"}},
+    {"x": 644, "y": 436, "text": {"en": "decision needed", "zh": "需要决策"}, "hot": true},
+    {"x": 529, "y": 284, "text": {"en": "turn ended, no report", "zh": "本轮结束但未报告"}, "hot": true},
+    {"x": 814, "y": 502, "text": {"en": "approval or answer needed", "zh": "需要授权或回答"}, "hot": true},
+    {"x": 364, "y": 594, "text": {"en": "reply or approval", "zh": "回复或授权"}}
+  ],
+  "legend": [
+    {"x": 72, "y": 668, "text": {"en": "Standard flow", "zh": "常规流程"}},
+    {"x": 302, "y": 668, "text": {"en": "Requires action", "zh": "需要人工处理"}, "hot": true},
+    {"x": 532, "y": 668, "text": {"en": "Reviewed when convenient", "zh": "按需查看，不提醒"}, "dashed": true}
+  ]
+}

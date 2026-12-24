@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+// Check commit messages: Conventional Commits, ASCII only, no attribution lines.
+// Rules: docs/git-workflow.md, section 3. Uses only what Node ships with.
+const fs = process.getBuiltinModule('node:fs');
+
+const TYPES = 'feat|fix|refactor|docs|chore|ci|test|build|perf|revert|style';
+const HEADER = new RegExp(`^(${TYPES})\\([a-z0-9][a-z0-9-]*\\)!?: \\S.*$`);
+const TRAILERS = [/^co-authored-by:/i, /^made-with:/i, /^generated with\b/i];
+
+const lines = fs
+  .readFileSync(process.argv[2], 'utf8')
+  .split('\n')
+  .filter((l) => !l.startsWith('#'));
+while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+
+const errors = [];
+if (!lines.length) errors.push('empty message');
+else {
+  if (!HEADER.test(lines[0])) errors.push(`header must look like "type(scope): subject" with type in ${TYPES}`);
+  if (lines[0].length > 100) errors.push('header longer than 100 characters');
+  lines.forEach((line, i) => {
+    const n = i + 1;
+    if (!/^[\x00-\x7f]*$/.test(line)) errors.push(`line ${n} is not ASCII`);
+    if (n > 1 && line.length > 120) errors.push(`line ${n} longer than 120 characters`);
+    if (TRAILERS.some((t) => t.test(line.trim()))) errors.push(`line ${n} is an attribution line; remove it`);
+  });
+}
+if (errors.length) {
+  console.error(`commit-msg: ${errors.join('; ')}`);
+  process.exit(1);
+}

@@ -1,0 +1,64 @@
+{
+  "id": "architecture",
+  "title": {"en": "Each session runs its own copy of the mod and shares data only through local storage", "zh": "每个会话运行独立的 mod 实例，仅通过本机存储交换数据"},
+  "margin": 16,
+  "width": 944,
+  "height": 616,
+  "panels": [
+    {"x": 14, "y": 120, "w": 224, "h": 340},
+    {"x": 244, "y": 120, "w": 224, "h": 340},
+    {"x": 474, "y": 120, "w": 224, "h": 340},
+    {"x": 704, "y": 120, "w": 224, "h": 340},
+    {"x": 14, "y": 470, "w": 914, "h": 130}
+  ],
+  "heads": [
+    {"x": 14, "y": 48, "w": 224, "h": 68, "tone": "user", "name": {"en": "Engineer", "zh": "工程师"}, "sub": {"en": "submits, decides, reviews", "zh": "提交、决策、查看结果"}},
+    {"x": 244, "y": 48, "w": 224, "h": 68, "tone": "mod", "name": "threads mod", "sub": {"en": "automated, by fixed rules", "zh": "自动执行，规则固定"}},
+    {"x": 474, "y": 48, "w": 224, "h": 68, "tone": "ai", "name": "AI (Claude)", "sub": {"en": "foreground: main session", "zh": "前台：主会话"}},
+    {"x": 704, "y": 48, "w": 224, "h": 68, "tone": "other", "name": {"en": "Other sessions", "zh": "其他会话"}, "sub": {"en": "started sessions, side chats", "zh": "子会话、Side chat"}}
+  ],
+  "rules": [],
+  "rows": [
+    {"x": 26, "y": 492, "name": {"en": "Local disk", "zh": "本机磁盘"}}
+  ],
+  "cards": [
+    {"x": 26, "y": 136, "tone": "user", "icon": "person", "name": {"en": "Use the pane", "zh": "操作面板"}, "text": {"en": "choose, reply, archive", "zh": "选择、回复、归档"}},
+    {"x": 26, "y": 356, "tone": "user", "icon": "person", "name": {"en": "Send messages", "zh": "发送消息"}, "text": {"en": "prompt box, phone or web", "zh": "输入框、手机或网页"}},
+    {"x": 256, "y": 136, "tone": "mod", "icon": "pane", "name": {"en": "Interface", "zh": "界面层"}, "text": {"en": "pane, card, status bar", "zh": "面板、卡片、状态栏"}},
+    {"x": 256, "y": 246, "tone": "mod", "icon": "decision", "name": {"en": "State model", "zh": "状态模型"}, "text": {"en": "computes each status", "zh": "计算每个问题的状态"}},
+    {"x": 256, "y": 356, "tone": "mod", "icon": "step", "name": {"en": "Hooks, report tool", "zh": "钩子与 report 工具"}, "text": {"en": "events, reports, timer", "zh": "事件、报告、定时读写"}},
+    {"x": 486, "y": 356, "tone": "ai", "icon": "ai", "name": {"en": "Process and report", "zh": "处理并报告"}, "text": {"en": "receives message, guidance", "zh": "接收消息与附带指令"}},
+    {"x": 716, "y": 246, "tone": "other", "icon": "ai", "name": {"en": "Started session", "zh": "子会话"}, "text": {"en": "own instance of the mod", "zh": "运行独立的 mod 实例"}},
+    {"x": 776, "y": 356, "tone": "other", "icon": "ai", "name": "Side chat", "text": {"en": "starts as a copy", "zh": "从副本初始化"}, "w": 140},
+    {"x": 26, "y": 506, "tone": "disk", "icon": "page", "name": {"en": "Transcript", "zh": "会话记录"}, "text": {"en": "threads, for resuming", "zh": "保存问题列表，用于恢复"}},
+    {"x": 486, "y": 506, "tone": "disk", "icon": "store", "name": {"en": "Shared store", "zh": "共享存储"}, "text": {"en": "States and results between sessions; typed text is excluded.", "zh": "在会话之间传递状态和结果，不含输入原文"}, "w": 430}
+  ],
+  "lines": [
+    {"points": [[256, 161], [226, 161]]},
+    {"points": [[226, 181], [256, 181]]},
+    {"points": [[336, 206], [336, 246]]},
+    {"points": [[376, 246], [376, 206]]},
+    {"points": [[336, 356], [336, 316]]},
+    {"points": [[376, 316], [376, 356]]},
+    {"points": [[226, 391], [256, 391]]},
+    {"points": [[456, 381], [486, 381]]},
+    {"points": [[486, 401], [456, 401]]},
+    {"points": [[586, 356], [586, 281], [716, 281]]},
+    {"points": [[746, 316], [746, 506]]},
+    {"points": [[846, 426], [846, 506]]},
+    {"points": [[486, 541], [396, 541], [396, 426]]},
+    {"points": [[316, 426], [316, 541], [226, 541]]}
+  ],
+  "labels": [
+    {"x": 304, "y": 226, "text": {"en": "action", "zh": "操作"}},
+    {"x": 412, "y": 226, "text": {"en": "render", "zh": "渲染"}},
+    {"x": 304, "y": 336, "text": {"en": "event", "zh": "事件"}},
+    {"x": 418, "y": 336, "text": {"en": "new state", "zh": "新状态"}},
+    {"x": 642, "y": 281, "text": {"en": "start", "zh": "创建"}},
+    {"x": 746, "y": 391, "text": {"en": "state", "zh": "状态"}},
+    {"x": 846, "y": 448, "text": {"en": "result", "zh": "结果"}},
+    {"x": 396, "y": 480, "text": {"en": "every 5 s", "zh": "每 5 秒读取"}},
+    {"x": 316, "y": 480, "text": {"en": "save", "zh": "保存"}}
+  ],
+  "legend": []
+}

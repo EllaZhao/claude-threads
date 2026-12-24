@@ -1,0 +1,306 @@
+{
+  "version": "1.0",
+  "id": "status-flow",
+  "title": "Every turn ends with a report or a visible gap",
+  "description": "Stored statuses of a thread and the events that change them.",
+  "kind": "card-flow",
+  "direction": "TB",
+  "layout": {
+    "nodeWidth": 192,
+    "nodeSpacing": 40,
+    "layerSpacing": 60
+  },
+  "views": [
+    {
+      "id": "main",
+      "title": "Every turn ends with a report or a visible gap",
+      "order": 0,
+      "purpose": "Which events change the status of a thread?",
+      "profile": "runtime-flow",
+      "direction": "TB",
+      "laneMode": "badges-only",
+      "include": {
+        "nodes": [
+          "queued",
+          "working",
+          "background",
+          "waiting",
+          "miss",
+          "finished",
+          "resolved"
+        ],
+        "edges": [
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ]
+      },
+      "target": {
+        "width": 940,
+        "preferredAspectRatio": 1.1,
+        "maxAspectRatio": 3,
+        "minRenderedFontSize": 12
+      },
+      "evidence": [
+        "docs/architecture.md"
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "active",
+      "label": "Active",
+      "order": 0,
+      "tone": "cat-1",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "due",
+      "label": "Attention",
+      "order": 1,
+      "tone": "cat-4",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "order": 2,
+      "tone": "cat-6",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "arch",
+      "label": "Archive",
+      "order": 3,
+      "tone": "neutral",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "queued",
+      "label": "排队中",
+      "lane": "active",
+      "order": 0,
+      "status": "current",
+      "role": "service",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "queued: not delivered"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "working",
+      "label": "进行中",
+      "lane": "active",
+      "order": 1,
+      "status": "current",
+      "role": "service",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "working: processing"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "background",
+      "label": "后台运行",
+      "lane": "active",
+      "order": 2,
+      "status": "current",
+      "role": "service",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "background: after turn"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "waiting",
+      "label": "待回答",
+      "lane": "due",
+      "order": 3,
+      "status": "current",
+      "role": "decision",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "waiting: for a decision"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "miss",
+      "label": "无结果",
+      "lane": "due",
+      "order": 4,
+      "status": "current",
+      "role": "decision",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "miss: no report"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "finished",
+      "label": "已完成",
+      "lane": "done",
+      "order": 5,
+      "status": "current",
+      "role": "artifact",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "done: result available"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "resolved",
+      "label": "已归档",
+      "lane": "arch",
+      "order": 6,
+      "status": "current",
+      "role": "store",
+      "rows": [
+        {
+          "kind": "note",
+          "text": "resolved: set manually"
+        }
+      ],
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "queued",
+      "to": "working",
+      "type": "sync",
+      "label": "delivered",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "working",
+      "to": "background",
+      "type": "governed-write",
+      "label": "report",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "working",
+      "to": "waiting",
+      "type": "governed-write",
+      "label": "report",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "working",
+      "to": "finished",
+      "type": "governed-write",
+      "label": "report",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "working",
+      "to": "miss",
+      "type": "decision",
+      "label": "turn ends",
+      "evidence": [
+        "hooks/board.ts"
+      ]
+    },
+    {
+      "id": "e6",
+      "from": "waiting",
+      "to": "queued",
+      "type": "async",
+      "label": "reply",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "e7",
+      "from": "miss",
+      "to": "queued",
+      "type": "async",
+      "label": "request result",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "e8",
+      "from": "finished",
+      "to": "resolved",
+      "type": "sync",
+      "label": "archive",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    },
+    {
+      "id": "e9",
+      "from": "resolved",
+      "to": "finished",
+      "type": "async",
+      "label": "unarchive",
+      "evidence": [
+        "hooks/register.tsx"
+      ]
+    }
+  ]
+}

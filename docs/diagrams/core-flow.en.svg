@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" role="img" aria-label="Responsibilities of the engineer, the mod and the AI" font-family="'Noto Sans SC Variable','Noto Sans SC',-apple-system,'Segoe UI','PingFang SC',sans-serif">
+<style>svg{--shell:#F9F9FB;--card:#FFFFFF;--panel:#F1F4F8;--line:#E3EAF1;--edge:#D9E2EC;--text:#1D2430;--soft:#3E4757;--flow:#606B7C;--user:#756208;--user-bg:#F3F0E1;--mod:#2863AB;--mod-bg:#E2EAF4;--ai:#3A732C;--ai-bg:#E7F0E5;--other:#7C3D96;--other-bg:#F0E7F4;--disk:#3E4757;--disk-bg:#E6EBF1;--alert:#A8480B;--alert-bg:#FFF3E4;--alert-edge:#E0A266}@media (prefers-color-scheme:dark){svg{--shell:#001C40;--card:#002453;--panel:#0B3266;--line:#1C3E6B;--edge:#2B5080;--text:#EEF4FC;--soft:#BFD0E5;--flow:#A3B3C9;--user:#CDB760;--user-bg:#19344F;--mod:#81B4F6;--mod-bg:#0D3466;--ai:#87C47A;--ai-bg:#0D3553;--other:#CFA8F2;--other-bg:#1E3266;--disk:#BFD0E5;--disk-bg:#143B6E;--alert:#F5B56B;--alert-bg:#3A3140;--alert-edge:#B9803F}}</style>
+<defs><marker id="core-flow-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--flow)"/></marker><marker id="core-flow-alert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--alert)"/></marker></defs>
+<rect width="1000" height="690" rx="14" fill="var(--shell)"/>
+<text x="16" y="32" font-size="16" font-weight="600" text-anchor="start" fill="var(--text)">Responsibilities of the engineer, the mod and the AI</text>
+<rect x="72" y="120" width="224" height="524" rx="10" fill="var(--panel)"/>
+<rect x="302" y="120" width="224" height="524" rx="10" fill="var(--panel)"/>
+<rect x="532" y="120" width="224" height="524" rx="10" fill="var(--panel)"/>
+<rect x="762" y="120" width="224" height="524" rx="10" fill="var(--panel)"/>
+<path d="M16 224H986" stroke="var(--edge)" stroke-dasharray="2 4"/>
+<path d="M16 324H986" stroke="var(--edge)" stroke-dasharray="2 4"/>
+<path d="M16 424H986" stroke="var(--edge)" stroke-dasharray="2 4"/>
+<path d="M16 544H986" stroke="var(--edge)" stroke-dasharray="2 4"/>
+<rect x="72" y="48" width="224" height="68" rx="8" fill="var(--user-bg)"/>
+<text x="184" y="78" font-size="14" font-weight="600" text-anchor="middle" fill="var(--user)">Engineer</text>
+<text x="184" y="96" font-size="12" font-weight="400" text-anchor="middle" fill="var(--user)">submits, decides, reviews</text>
+<rect x="302" y="48" width="224" height="68" rx="8" fill="var(--mod-bg)"/>
+<text x="414" y="78" font-size="14" font-weight="600" text-anchor="middle" fill="var(--mod)">threads mod</text>
+<text x="414" y="96" font-size="12" font-weight="400" text-anchor="middle" fill="var(--mod)">automated, by fixed rules</text>
+<rect x="532" y="48" width="454" height="30" rx="8" fill="var(--ai-bg)"/>
+<text x="759" y="68" font-size="14" font-weight="600" text-anchor="middle" fill="var(--ai)">AI (Claude)</text>
+<rect x="532" y="82" width="224" height="34" rx="8" fill="var(--ai-bg)"/>
+<text x="644" y="104" font-size="14" font-weight="600" text-anchor="middle" fill="var(--ai)">Foreground (main)</text>
+<rect x="762" y="82" width="224" height="34" rx="8" fill="var(--other-bg)"/>
+<text x="874" y="104" font-size="14" font-weight="600" text-anchor="middle" fill="var(--other)">Background (started)</text>
+<text x="16" y="178" font-size="12" font-weight="600" text-anchor="start" fill="var(--flow)">Submit</text>
+<text x="16" y="278" font-size="12" font-weight="600" text-anchor="start" fill="var(--flow)">Execute</text>
+<text x="16" y="378" font-size="12" font-weight="600" text-anchor="start" fill="var(--flow)">Report</text>
+<text x="16" y="488" font-size="12" font-weight="600" text-anchor="start" fill="var(--flow)">Alert</text>
+<text x="16" y="598" font-size="12" font-weight="600" text-anchor="start" fill="var(--flow)">Resume</text>
+<path d="M284 174L314 174" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<path d="M514 174L544 174" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<path d="M744 174L862 174Q874 174 874 186L874 239" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<path d="M644 209L644 339" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<path d="M824 309L824 362Q824 374 812 374L744 374" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<path d="M544 374L514 374" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<path d="M314 374L284 374" fill="none" stroke="var(--flow)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#core-flow-flow)"/>
+<path d="M584 209L584 216.5Q584 224 576.5 224L541 224Q529 224 529 236L529 458.5Q529 466 521.5 466L514 466" fill="none" stroke="var(--alert)" stroke-width="2" marker-end="url(#core-flow-alert)"/>
+<path d="M644 409L644 472Q644 484 632 484L514 484" fill="none" stroke="var(--alert)" stroke-width="2" marker-end="url(#core-flow-alert)"/>
+<path d="M924 309L924 490Q924 502 912 502L514 502" fill="none" stroke="var(--alert)" stroke-width="2" marker-end="url(#core-flow-alert)"/>
+<path d="M314 484L284 484" fill="none" stroke="var(--alert)" stroke-width="2" marker-end="url(#core-flow-alert)"/>
+<path d="M184 519L184 582Q184 594 196 594L544 594" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<rect x="775" y="164" width="66" height="20" rx="6" fill="var(--card)"/>
+<text x="808" y="178" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">delegate</text>
+<rect x="781" y="332" width="86" height="20" rx="6" fill="var(--card)"/>
+<text x="824" y="346" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">turn result</text>
+<rect x="587.5" y="426" width="113" height="20" rx="6" fill="var(--card)"/>
+<text x="644" y="440" font-size="12" font-weight="500" text-anchor="middle" fill="var(--alert)">decision needed</text>
+<rect x="452" y="274" width="154" height="20" rx="6" fill="var(--card)"/>
+<text x="529" y="288" font-size="12" font-weight="500" text-anchor="middle" fill="var(--alert)">turn ended, no report</text>
+<rect x="723.5" y="492" width="181" height="20" rx="6" fill="var(--card)"/>
+<text x="814" y="506" font-size="12" font-weight="500" text-anchor="middle" fill="var(--alert)">approval or answer needed</text>
+<rect x="300.5" y="584" width="127" height="20" rx="6" fill="var(--card)"/>
+<text x="364" y="598" font-size="12" font-weight="500" text-anchor="middle" fill="var(--flow)">reply or approval</text>
+<rect x="84" y="139" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="96" y="148" width="22" height="22" rx="6" fill="var(--user-bg)"/>
+<path transform="translate(107 159)" d="M-5 5Q0 -1 5 5M-2.5 -3.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" fill="none" stroke="var(--user)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126" y="164" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Submit a question</text>
+<path d="M98 177H270" stroke="var(--line)"/>
+<text x="98" y="196" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">more at any time</text>
+<rect x="314" y="139" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="326" y="148" width="22" height="22" rx="6" fill="var(--mod-bg)"/>
+<path transform="translate(337 159)" d="M-6 -5H6V5H-6ZM1.5 -5V5" fill="none" stroke="var(--mod)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356" y="164" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Create a record</text>
+<path d="M328 177H500" stroke="var(--line)"/>
+<text x="328" y="196" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">status: 排队中 (queued)</text>
+<rect x="544" y="139" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="556" y="148" width="22" height="22" rx="6" fill="var(--ai-bg)"/>
+<path transform="translate(567 159)" d="M0 -6Q0.8 -0.8 6 0Q0.8 0.8 0 6Q-0.8 0.8 -6 0Q-0.8 -0.8 0 -6Z" fill="none" stroke="var(--ai)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="586" y="164" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Identify, process</text>
+<path d="M558 177H730" stroke="var(--line)"/>
+<text x="558" y="196" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">match to a question</text>
+<rect x="774" y="239" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="786" y="248" width="22" height="22" rx="6" fill="var(--other-bg)"/>
+<path transform="translate(797 259)" d="M0 -6Q0.8 -0.8 6 0Q0.8 0.8 0 6Q-0.8 0.8 -6 0Q-0.8 -0.8 0 -6Z" fill="none" stroke="var(--other)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="816" y="264" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Execute separately</text>
+<path d="M788 277H960" stroke="var(--line)"/>
+<text x="788" y="296" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">main session stays free</text>
+<rect x="544" y="339" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="556" y="348" width="22" height="22" rx="6" fill="var(--ai-bg)"/>
+<path transform="translate(567 359)" d="M-4 -6H1L4 -3V6H-4ZM-1.5 0H1.5M-1.5 3H1.5" fill="none" stroke="var(--ai)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="586" y="364" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Report status</text>
+<path d="M558 377H730" stroke="var(--line)"/>
+<text x="558" y="396" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">progress, result, question</text>
+<rect x="314" y="339" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="326" y="348" width="22" height="22" rx="6" fill="var(--mod-bg)"/>
+<path transform="translate(337 359)" d="M-6 -5H6V5H-6ZM1.5 -5V5" fill="none" stroke="var(--mod)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356" y="364" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Update the list</text>
+<path d="M328 377H500" stroke="var(--line)"/>
+<text x="328" y="396" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">no alert</text>
+<rect x="84" y="339" width="200" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="96" y="348" width="22" height="22" rx="6" fill="var(--user-bg)"/>
+<path transform="translate(107 359)" d="M-5 5Q0 -1 5 5M-2.5 -3.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" fill="none" stroke="var(--user)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126" y="364" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Review results</text>
+<path d="M98 377H270" stroke="var(--line)"/>
+<text x="98" y="396" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">read and archive</text>
+<rect x="314" y="449" width="200" height="70" rx="10" fill="var(--alert-bg)" stroke="var(--alert-edge)"/>
+<rect x="326" y="458" width="22" height="22" rx="6" fill="var(--alert-bg)"/>
+<path transform="translate(337 469)" d="M-4.5 3.5C-3 2 -3.5 -5 0 -5C3.5 -5 3 2 4.5 3.5ZM-1.2 5.6H1.2" fill="none" stroke="var(--alert)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356" y="474" font-size="14" font-weight="600" text-anchor="start" fill="var(--alert)">Raise an alert</text>
+<path d="M328 487H500" stroke="var(--alert-edge)"/>
+<text x="328" y="506" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">top of list, status bar</text>
+<rect x="84" y="449" width="200" height="70" rx="10" fill="var(--alert-bg)" stroke="var(--alert-edge)"/>
+<rect x="96" y="458" width="22" height="22" rx="6" fill="var(--alert-bg)"/>
+<path transform="translate(107 469)" d="M0 -6L6 0L0 6L-6 0Z" fill="none" stroke="var(--alert)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="126" y="474" font-size="14" font-weight="600" text-anchor="start" fill="var(--alert)">Decide, approve</text>
+<path d="M98 487H270" stroke="var(--alert-edge)"/>
+<text x="98" y="506" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">reply, ask or approve</text>
+<rect x="544" y="559" width="430" height="70" rx="10" fill="var(--card)" stroke="var(--edge)"/>
+<rect x="556" y="568" width="22" height="22" rx="6" fill="var(--ai-bg)"/>
+<path transform="translate(567 579)" d="M0 -6Q0.8 -0.8 6 0Q0.8 0.8 0 6Q-0.8 0.8 -6 0Q-0.8 -0.8 0 -6Z" fill="none" stroke="var(--ai)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="586" y="584" font-size="14" font-weight="600" text-anchor="start" fill="var(--text)">Resume execution</text>
+<path d="M558 597H960" stroke="var(--line)"/>
+<text x="558" y="616" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">Pane replies: main session. Approvals: started session.</text>
+<path d="M72 668L106 668" fill="none" stroke="var(--flow)" stroke-width="1.5" marker-end="url(#core-flow-flow)"/>
+<text x="114" y="672" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">Standard flow</text>
+<path d="M302 668L336 668" fill="none" stroke="var(--alert)" stroke-width="2" marker-end="url(#core-flow-alert)"/>
+<text x="344" y="672" font-size="12" font-weight="400" text-anchor="start" fill="var(--alert)">Requires action</text>
+<path d="M532 668L566 668" fill="none" stroke="var(--flow)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#core-flow-flow)"/>
+<text x="574" y="672" font-size="12" font-weight="400" text-anchor="start" fill="var(--soft)">Reviewed when convenient</text>
+</svg>

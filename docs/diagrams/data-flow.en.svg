@@ -1,0 +1,94 @@
+<svg data-svg-diagram="data-flow-main" viewBox="0 0 920 511" width="920" height="511" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Typed text stays in the transcript of its own session" font-family="var(--font-sans)">
+  <title>Typed text stays in the transcript of its own session</title>
+  <desc>Data kept in each location and data passed between sessions.</desc>
+  <!-- diagram-spec-id: data-flow -->
+  <!-- diagram-view-id: main -->
+  <!-- diagram-spec-sha256: 7dd8c6ead132adbff0b112599be5635f6627af7cafb2f33f75279df1d8a456aa -->
+  <!-- diagram-layout: tb-airy-wrapped; aspect=1.8; rendered-min-font=12px -->
+  <!-- grid-cols: 24,65.33,336,648 -->
+  <!-- tokens: edfb8845991402ac -->
+  <style>svg[data-svg-diagram]{--c-card:#FFFFFF;--c-cat-1:#2E69B2;--c-cat-1-text:#2863AB;--c-cat-4:#A88F29;--c-cat-4-text:#756208;--c-cat-6:#559647;--c-cat-6-text:#3A732C;--c-line:#E3EAF1;--c-line-2:#D9E2EC;--c-shell:#F9F9FB;--c-text:#1D2430;--c-text-2:#3E4757;--c-text-3:#606B7C;--font-sans:'Noto Sans SC Variable', 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif}@media (prefers-color-scheme:dark){svg[data-svg-diagram]{--c-card:#002453;--c-cat-1:#5D94DA;--c-cat-1-text:#81B4F6;--c-cat-4:#AF973A;--c-cat-4-text:#CDB760;--c-cat-6:#5E9F50;--c-cat-6-text:#87C47A;--c-line:#1C3E6B;--c-line-2:#2B5080;--c-shell:#001C40;--c-text:#EEF4FC;--c-text-2:#BFD0E5;--c-text-3:#A3B3C9}}</style>
+  <defs>
+    <marker id="data-flow-main-governed-write-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c-cat-6-text)"/></marker>
+    <marker id="data-flow-main-sync-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c-text-3)"/></marker>
+  </defs>
+  <rect width="920" height="511" rx="14" fill="var(--c-shell)"/>
+  <text x="24" y="34" font-size="16" font-weight="600" fill="var(--c-text)">Typed text stays in the transcript of its own session</text>
+  <g data-edge-id="e1" data-source="typed" data-target="transcript" data-edge-type="sync" data-edge-focus="false">
+    <path d="M 148,129 L 148,219" fill="none" stroke="var(--c-text-3)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-main-sync-arrow)"/>
+  </g>
+  <g data-edge-id="e2" data-source="report" data-target="transcript" data-edge-type="governed-write" data-edge-focus="false">
+    <path d="M 336,94.5 L 336,94.5 Q 331.33,94.5 331.33,99.17 L 331.33,254.5 Q 331.33,263.5 322.33,263.5 L 313.33,263.5" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-main-governed-write-arrow)"/>
+  </g>
+  <g data-edge-id="e3" data-source="transcript" data-target="fromkey" data-edge-type="governed-write" data-edge-focus="false">
+    <path d="M 189.33,308 L 189.33,398" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-main-governed-write-arrow)"/>
+    <g data-edge-label-for="e3" data-label-placement="offset">
+      <rect x="195.33" y="343" width="142.24" height="20" rx="6" fill="var(--c-card)"/>
+      <text x="266.45" y="357" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-6-text)">typed text excluded</text>
+    </g>
+  </g>
+  <g data-edge-id="e4" data-source="state" data-target="upkey" data-edge-type="governed-write" data-edge-focus="false">
+    <path d="M 772,129 L 772,219" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#data-flow-main-governed-write-arrow)"/>
+  </g>
+  <g data-node-id="typed" data-node-kind="stage" data-node-role="actor" data-node-status="current" data-node-lane="in" data-node-emphasis="normal">
+    <rect x="24" y="85" width="248" height="44" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="36" y="96" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <path d="M 42,112 Q 47,106 52,112 M 44.5,103.5 a 2.5 2.5 0 1 0 5 0 a 2.5 2.5 0 1 0 -5 0" fill="none" stroke="var(--c-cat-1-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="66" y="112" font-size="14" font-weight="600" fill="var(--c-text)">User message</text>
+    <rect x="222" y="97" width="40" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <text x="242" y="111" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-1-text)">In</text>
+  </g>
+  <g data-node-id="report" data-node-kind="stage" data-node-role="external" data-node-status="current" data-node-lane="in" data-node-emphasis="normal">
+    <rect x="336" y="60" width="248" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-text-3)" stroke-dasharray="7,4"/>
+    <rect x="348" y="71" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <path d="M 358,78 H 354 V 87 H 363 V 83 M 360,77 H 364 V 81 M 364,77 L 358,83" fill="none" stroke="var(--c-cat-1-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="378" y="87" font-size="14" font-weight="600" fill="var(--c-text)">Claude’s report</text>
+    <rect x="534" y="72" width="40" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <text x="554" y="86" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-1-text)">In</text>
+    <line x1="350" y1="96" x2="570" y2="96" stroke="var(--c-line)"/>
+    <text x="350" y="115" font-size="12" font-weight="400" fill="var(--c-text-2)">title, note, options</text>
+  </g>
+  <g data-node-id="state" data-node-kind="stage" data-node-role="service" data-node-status="current" data-node-lane="in" data-node-emphasis="normal">
+    <rect x="648" y="60" width="248" height="69" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="660" y="71" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <circle cx="671" cy="82" r="4" fill="none" stroke="var(--c-cat-1-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="690" y="87" font-size="14" font-weight="600" fill="var(--c-text)">Engine state</text>
+    <rect x="846" y="72" width="40" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-1) 14%, var(--c-card))"/>
+    <text x="866" y="86" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-1-text)">In</text>
+    <line x1="662" y1="96" x2="882" y2="96" stroke="var(--c-line)"/>
+    <text x="662" y="115" font-size="12" font-weight="400" fill="var(--c-text-2)">busy, waiting, idle, gone</text>
+  </g>
+  <g data-node-id="transcript" data-node-kind="stage" data-node-role="store" data-node-status="current" data-node-lane="own" data-node-emphasis="normal">
+    <rect x="65.33" y="219" width="248" height="89" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="77.33" y="230" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-6) 14%, var(--c-card))"/>
+    <path d="M 83.33,237 C 83.33,234.5 93.33,234.5 93.33,237 C 93.33,239.5 83.33,239.5 83.33,237 V 245 C 83.33,247.5 93.33,247.5 93.33,245 V 237" fill="none" stroke="var(--c-cat-6-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="107.33" y="246" font-size="14" font-weight="600" fill="var(--c-text)">Transcript</text>
+    <rect x="259.49" y="231" width="43.84" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-6) 14%, var(--c-card))"/>
+    <text x="281.41" y="245" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-6-text)">Here</text>
+    <line x1="79.33" y1="255" x2="299.33" y2="255" stroke="var(--c-line)"/>
+    <text x="79.33" y="274" font-size="12" font-weight="400" fill="var(--c-text-2)">first 240 characters</text>
+    <text x="79.33" y="294" font-size="12" font-weight="400" fill="var(--c-text-2)">Claude’s note, options</text>
+  </g>
+  <g data-node-id="fromkey" data-node-kind="stage" data-node-role="store" data-node-status="current" data-node-lane="shared" data-node-emphasis="normal">
+    <rect x="65.33" y="398" width="248" height="89" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="77.33" y="409" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <path d="M 83.33,416 C 83.33,413.5 93.33,413.5 93.33,416 C 93.33,418.5 83.33,418.5 83.33,416 V 424 C 83.33,426.5 93.33,426.5 93.33,424 V 416" fill="none" stroke="var(--c-cat-4-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="107.33" y="425" font-size="14" font-weight="600" fill="var(--c-text)">Side chat</text>
+    <rect x="252.53" y="410" width="50.8" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <text x="277.93" y="424" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">Store</text>
+    <line x1="79.33" y1="434" x2="299.33" y2="434" stroke="var(--c-line)"/>
+    <text x="79.33" y="453" font-size="12" font-weight="400" fill="var(--c-text-2)">ids, status, time</text>
+    <text x="79.33" y="473" font-size="12" font-weight="400" fill="var(--c-text-2)">Claude’s note</text>
+  </g>
+  <g data-node-id="upkey" data-node-kind="stage" data-node-role="store" data-node-status="current" data-node-lane="shared" data-node-emphasis="normal">
+    <rect x="648" y="219" width="248" height="89" rx="10" fill="var(--c-card)" stroke="var(--c-line-2)"/>
+    <rect x="660" y="230" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <path d="M 666,237 C 666,234.5 676,234.5 676,237 C 676,239.5 666,239.5 666,237 V 245 C 666,247.5 676,247.5 676,245 V 237" fill="none" stroke="var(--c-cat-4-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="690" y="246" font-size="14" font-weight="600" fill="var(--c-text)">Started session</text>
+    <rect x="835.2" y="231" width="50.8" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <text x="860.6" y="245" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">Store</text>
+    <line x1="662" y1="255" x2="882" y2="255" stroke="var(--c-line)"/>
+    <text x="662" y="274" font-size="12" font-weight="400" fill="var(--c-text-2)">ids, state, type of wait, time</text>
+    <text x="662" y="294" font-size="12" font-weight="400" fill="var(--c-text-2)">no conversation text</text>
+  </g>
+</svg>
