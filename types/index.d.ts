@@ -37,7 +37,8 @@ export type Thread = {
 
 /**
  * A session started for a thread, and what that session's engine last said of itself.
- * `state` is the engine's word, never Claude's: '' until the session said anything, `gone` once it ended.
+ * `state` is the engine's word, never Claude's: '' until the session said anything, `gone` once it ended. `lost` alone is this
+ * session's: the other one, which had more to do, stopped renewing its word without ending.
  */
 export type Link = {
   /** What the session's brief ended with, under which its word comes back; '' where Claude left the line out. */
@@ -45,14 +46,18 @@ export type Link = {
   /** The app's id of the session (`local_…`); '' until its start answered. */
   session: string
   name: string
-  state: '' | 'busy' | 'waiting' | 'idle' | 'gone'
+  state: '' | 'busy' | 'waiting' | 'idle' | 'gone' | 'lost'
   /** What it waits on, as its engine names it, while `state` is `waiting`. */
   waitingFor: string
   at: number
 }
 
-/** What a started session tells of itself, through the store all sessions share: never words. */
-export type Told = { state: Link['state']; waitingFor: string; at: number }
+/**
+ * What a started session tells of itself, through the store all sessions share: never words.
+ * `isRenewed`: it writes this again every minute for as long as it holds, so an old one means that
+ * the session is no more. Versions up to 1.4.7 do not, and their word stands.
+ */
+export type Told = { state: Link['state']; waitingFor: string; at: number; isRenewed?: true }
 
 /**
  * A side chat is a session of its own that starts with a copy of this. `home` is the session the

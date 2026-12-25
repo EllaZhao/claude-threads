@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, PromptSubmitInput, Register, ToolCallResult } from 'claude-code'
 
 import type { Board, Diag, Link, Status, Thread, View } from '../types'
-import { EMPTY, about, absorb, begin, capture, change, clip, cut, deliver, drop, endTurn, find, gather, hear, held, isLeave, kept, keyFor, link, linkOf, move, openThreads, outgoing, readMark, readSent, readTold, readUpdates, report, reportedIn, say, settle, talk, threadOfKey, typedText, writeMark, writeReply } from './board'
+import { EMPTY, about, absorb, begin, capture, change, clip, cut, deliver, drop, endTurn, fade, find, gather, hear, held, isLeave, kept, keyFor, link, linkOf, move, openThreads, outgoing, readMark, readSent, readTold, readUpdates, report, reportedIn, say, settle, talk, threadOfKey, typedText, writeMark, writeReply } from './board'
 import { iconOf } from './icons'
 import type { IconName } from './icons'
 
@@ -61,7 +61,7 @@ const noteOf = (all: Threads, one: Thread): string => {
 }
 /** The status a row is drawn as: a session that waits on the person looks as a question does. */
 const lookOf = (all: Threads, one: Thread): Status => (over(all, one) ? 'waiting' : one.status)
-const STATE: Record<Link['state'], string> = { '': '已启动', busy: '进行中', waiting: '', idle: '本轮已结束', gone: '已关闭' }
+const STATE: Record<Link['state'], string> = { '': '已启动', busy: '进行中', waiting: '', idle: '本轮已结束', gone: '已关闭', lost: '已失联' }
 const stateOf = (one: Link): string => (one.state === 'waiting' ? dueOf(one) : STATE[one.state])
 /** Said on a row only where its group does not say it already. */
 const isTold = (status: Status): boolean => status === 'working' || status === 'done' || status === 'resolved'
@@ -100,6 +100,10 @@ const save = async ($: EngineInterface, by: (value: Board) => Board): Promise<Bo
 const DAY = 86400000
 const KEPT_DAYS = 30
 const CHECK_MS = 5000
+/** How often a started session that is busy or waits says so again. */
+const RENEW_MS = 60000
+/** A longer pause between two checks means that this process stood still, as in a computer's sleep. */
+const PAUSE_MS = 30000
 const mailTo = (home: string): string => `from:${home}:`
 /** Where a session started for a thread leaves its state, for the session that started it. */
 const upTo = (home: string): string => `up:${home}:`
@@ -136,11 +140,17 @@ const send = ($: EngineInterface): Promise<void> => {
   return sent
 }
 
+/** When this process last looked for word of others, and since when it has without a pause. */
+let checkedAt = -Infinity
+let watchingSince = 0
 /**
  * Takes in what this session's side chats left, and the state of the sessions it started.
  * No event tells of either, so they are looked for on a timer.
  */
 const receive = async ($: EngineInterface): Promise<void> => {
+  const at = await $.clock.now()
+  if (at - checkedAt > PAUSE_MS) watchingSince = at
+  checkedAt = at
   const now = await read($, board)
   const isAsked = now.threads.some(one => isWarned(one.status) || one.base !== undefined)
   const isStarted = kept(now).length > 0
@@ -156,7 +166,7 @@ const receive = async ($: EngineInterface): Promise<void> => {
     const mine = upTo(id)
     // Under each key, a word from every session that carries it.
     const told = gather(await Promise.all(
-      keys.filter(one => one.startsWith(mine)).map(async one => [one.slice(mine.length).split(':')[0] ?? '', readTold(await $.store.get(one))] as const),
+      keys.filter(one => one.startsWith(mine)).map(async one => [one.slice(mine.length).split(':')[0] ?? '', fade(readTold(await $.store.get(one)), at, watchingSince)] as const),
     ))
     const latest = await read($, board)
     if (hear(latest, told) !== latest) await save($, value => hear(value, told))
@@ -167,11 +177,13 @@ const receive = async ($: EngineInterface): Promise<void> => {
 let stateNow: { state: Link['state']; waitingFor: string } | undefined
 /** What this process last left of it, and where. */
 let toldLast = ''
+let toldAt = 0
 let telling: Promise<void> = Promise.resolve()
 /**
  * In a session started for a thread: leaves its engine's state for the session that started it.
  * Never words. The store refuses a write it finds no room for in time, and the engine does not
- * say a state twice, so this is called on the timer too; what was left already is not again.
+ * say a state twice, so this is called on the timer too. What was left already is not again, but
+ * for a state that a killed session would leave standing: that is renewed.
  */
 const tell = ($: EngineInterface): Promise<void> => {
   const work = async (): Promise<void> => {
@@ -180,11 +192,13 @@ const tell = ($: EngineInterface): Promise<void> => {
     if (!up || !home || !stateNow || home !== await $.session.id()) return
     const state = stateNow
     const text = JSON.stringify([up, home, state])
-    if (text === toldLast) return
+    const isRenewed = state.state === 'busy' || state.state === 'waiting'
     const at = await $.clock.now()
+    if (text === toldLast && (!isRenewed || at - toldAt < RENEW_MS)) return
     await sweep($, at)
-    await $.store.set(`${upTo(up.id)}${up.key}:${home}`, { ...state, at })
+    await $.store.set(`${upTo(up.id)}${up.key}:${home}`, { ...state, at, ...(isRenewed && { isRenewed }) })
     toldLast = text
+    toldAt = at
   }
   const told = telling.then(work)
   telling = told.catch(() => undefined)

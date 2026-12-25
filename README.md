@@ -81,7 +81,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 - Alerts appear only in the pane and the status bar. There is no system notification and no sound.
 - Statuses come from Claude and can be wrong or missing. Outside auto mode, the tool `mcp__threads__report` may need approval.
 - Only local sessions that Claude starts from the main conversation in the desktop app are linked. Cloud and SSH sessions are not.
-- A started session that is killed keeps its last state until its thread is archived or the session is opened again.
+- A started session that is killed while it works or waits is shown as out of reach only after about 3 minutes. One that runs version 1.4.7 or earlier of the mod keeps its last state.
 - Side chats synchronize one way, to the original conversation, and only for threads labelled **Needs an answer** or **No result** when the side chat was opened.
 - When a reply is sent from the pane over Remote Control, Claude cannot start a session in that turn. Use the main prompt box instead.
 - Above 50 threads, the earliest finished and archived ones are removed.
@@ -91,6 +91,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 Covered by automated tests, but not confirmed in the running app:
 
 - Desktop app: appearance of the **Needs approval** row, the **Open session** button, list buttons, pane resizing and side chat results.
+- Started sessions: detection of a killed session, and that a session waiting for approval is not taken for one.
 - Mobile: message recording, cards in the conversation and jumping to a message.
 - Claude Projects: tasks passed on by the coordinator.
 

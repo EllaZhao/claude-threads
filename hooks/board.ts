@@ -359,12 +359,23 @@ const WAITS = ['permission prompt', 'input needed', 'dialog open', 'goal proposa
 /** Reads what a started session left in the store; anything of the wrong form is nothing. */
 export const readTold = (value: unknown): Told | undefined => {
   if (typeof value !== 'object' || value === null) return undefined
-  const { state, waitingFor, at } = value as Record<string, unknown>
+  const { state, waitingFor, at, isRenewed } = value as Record<string, unknown>
   const known = STATES.find(one => one === state)
-  return known && typeof at === 'number' ? { state: known, waitingFor: WAITS.find(one => one === waitingFor) ?? '', at } : undefined
+  return known && typeof at === 'number' ? { state: known, waitingFor: WAITS.find(one => one === waitingFor) ?? '', at, ...(isRenewed === true && { isRenewed }) } : undefined
 }
 
-const RANK: Record<Link['state'], number> = { waiting: 3, busy: 2, idle: 1, gone: 0, '': -1 }
+/** How long a started session may leave a word it renews every minute as it is. */
+const LOST_MS = 180000
+
+/**
+ * The word of a session that was killed: it had said it was busy or waiting, and stopped renewing
+ * that. `since` is from when on this session has been looking without a break: while the computer
+ * slept, neither of the two could write.
+ */
+export const fade = (told: Told | undefined, now: number, since: number): Told | undefined =>
+  told?.isRenewed && now - Math.max(told.at, since) > LOST_MS ? { state: 'lost', waitingFor: '', at: now } : told
+
+const RANK: Record<Link['state'], number> = { waiting: 3, busy: 2, idle: 1, gone: 0, lost: 0, '': -1 }
 
 /**
  * One word to each key. Where Claude gave two sessions the same line, the one that most needs
@@ -391,7 +402,10 @@ export const hear = (board: Board, told: Record<string, Told | undefined>): Boar
   return {
     ...board,
     threads: board.threads.map(one => (one.links?.some(isNews)
-      ? { ...one, links: one.links.map(old => (isNews(old) ? { ...old, ...told[old.key] } : old)) }
+      ? { ...one, links: one.links.map(old => {
+        const news = isNews(old) ? told[old.key] : undefined
+        return news ? { ...old, state: news.state, waitingFor: news.waitingFor, at: news.at } : old
+      }) }
       : one)),
   }
 }

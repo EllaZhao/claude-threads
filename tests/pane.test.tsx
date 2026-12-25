@@ -443,11 +443,11 @@ test('a session started for a thread tells its state, and never words', async ($
   await $.prompt.submit({ text: '<system-reminder>\n应用的说明\n</system-reminder>\nTask:\n修好登录页的报错。\n\n[threads] parent=main key=t1-a\n\nShared notes folder: /tmp/notes', wait: false, origin: { kind: 'sdk' } } as never)
   await sent.clock.settle()
   expect(sent.at(-1)?.context.length).toBe(0)
-  expect(shared.get('up:main:t1-a:child')).toEqual({ state: 'busy', waitingFor: '', at: 1000 })
+  expect(shared.get('up:main:t1-a:child')).toEqual({ state: 'busy', waitingFor: '', at: 1000, isRenewed: true })
   await sent.clock.advance(1000)
   await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' } as never)
   await sent.clock.settle()
-  expect([...shared]).toEqual([['up:main:t1-a:child', { state: 'waiting', waitingFor: 'permission prompt', at: 2000 }]])
+  expect([...shared]).toEqual([['up:main:t1-a:child', { state: 'waiting', waitingFor: 'permission prompt', at: 2000, isRenewed: true }]])
   // What the person types there is a question of that session's own, as in any session.
   await $.prompt.submit({ text: '先别动数据库', wait: false, origin: { kind: 'composer' } } as never)
   expect(sent.at(-1)?.context.at(-1)).toMatch(/This message is thread t1/)
@@ -704,6 +704,59 @@ test('a state the store refused is told again, one it holds is not, and a copy o
   await $.session.state({ status: 'busy' } as never)
   await sent.clock.advance(6000)
   expect([...shared]).toEqual([[CHILD, told]])
+})
+
+test('a started session renews the word that it waits, and one that has nothing under way does not', async ($, on) => {
+  const sent = engine(on)
+  app(on)
+  session = 'child'
+  await $.session.start(START)
+  await $.prompt.submit({ text: BRIEF, wait: false, origin: { kind: 'sdk' } } as never)
+  await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' } as never)
+  await sent.clock.settle()
+  expect(shared.get(CHILD)).toEqual({ state: 'waiting', waitingFor: 'permission prompt', at: 1000, isRenewed: true })
+  await sent.clock.advance(65000)
+  const renewed = shared.get(CHILD) as { state?: string; at: number }
+  expect(renewed.state).toBe('waiting')
+  expect(renewed.at >= 61000).toBe(true)
+  await $.session.state({ status: 'idle' } as never)
+  await sent.clock.settle()
+  const idle = shared.get(CHILD) as { at: number }
+  await sent.clock.advance(200000)
+  expect(shared.get(CHILD)).toEqual({ state: 'idle', waitingFor: '', at: idle.at })
+})
+
+test('a started session that was killed while it waited is out of reach after three minutes, not waiting for good', async ($, on) => {
+  const sent = engine(on)
+  app(on)
+  await $.session.start(START)
+  const key = (await dispatch($, sent)).split('key=')[1]
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  shared.set(`up:main:${key}:child`, { state: 'waiting', waitingFor: 'permission prompt', at: 5000, isRenewed: true })
+  await sent.clock.advance(120000)
+  expect((await ui.find({ type: 'Text', text: /个问题待处理/ }))?.text).toBe('1 个问题待处理')
+  await sent.clock.advance(75000)
+  expect(await ui.find({ type: 'Text', text: /^没有待处理的问题$/ })).toBeDefined()
+  await ui.press({ key: 'row:t1' })
+  expect(await ui.find({ type: 'Text', text: /^已失联$/ })).toBeDefined()
+  await ui.press({ key: 'back' })
+  // It was only held up, and writes again.
+  shared.set(`up:main:${key}:child`, { state: 'waiting', waitingFor: 'permission prompt', at: 200000, isRenewed: true })
+  await sent.clock.advance(6000)
+  expect((await ui.find({ type: 'Text', text: /个问题待处理/ }))?.text).toBe('1 个问题待处理')
+  await ui.unmount()
+})
+
+test('a started session of a version that renews nothing goes on waiting', async ($, on) => {
+  const sent = engine(on)
+  app(on)
+  await $.session.start(START)
+  const key = (await dispatch($, sent)).split('key=')[1]
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  shared.set(`up:main:${key}:child`, { state: 'waiting', waitingFor: 'permission prompt', at: 5000 })
+  await sent.clock.advance(400000)
+  expect((await ui.find({ type: 'Text', text: /个问题待处理/ }))?.text).toBe('1 个问题待处理')
+  await ui.unmount()
 })
 
 test('a started session that was cut off and is opened again says that it waits no more', async ($, on) => {

@@ -87,7 +87,7 @@ Claude calls `mcp__threads__report` to change a thread (`id`), join it to anothe
 3. The main session reads the state. While the started session waits, its thread is shown in **Needs attention**.
 4. When the app passes reports of started sessions to the main session, the mod tells Claude which threads they belong to.
 
-The waiting state is overlaid when the pane is rendered and does not change the stored status (decision 4). Without a mark, the session is linked to the thread of the current turn and its state is not shown. A session that is killed keeps its last state.
+The waiting state is overlaid when the pane is rendered and does not change the stored status (decision 4). Without a mark, the session is linked to the thread of the current turn and its state is not shown. A started session renews a busy or waiting state every minute. If it stops doing so for 3 minutes, the main session shows it as out of reach and no longer as waiting (decision 21).
 
 ### 4.5 Side chats
 

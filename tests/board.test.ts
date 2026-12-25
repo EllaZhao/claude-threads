@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { EMPTY, about, begin, capture, change, deliver, endTurn, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
+import { EMPTY, about, begin, capture, change, deliver, endTurn, fade, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
 
 test('a message held back twice is one thread', () => {
   const first = capture(EMPTY, '修一下登录', 1)
@@ -235,6 +235,19 @@ test('the line is read among what the app writes around a brief, and not from in
   expect(readMark(`${mark} 之后还有字`)).toBeUndefined()
   // A colon parts the keys of the store, so none may stand in one of these.
   expect(readMark(writeMark('main', 't1-a:b'))).toBeUndefined()
+})
+
+test('a word is lost once it is old, but not for the time this session itself stood still', () => {
+  const told = { state: 'waiting' as const, waitingFor: 'input needed', at: 1000, isRenewed: true as const }
+  expect(readTold(told)).toEqual(told)
+  expect(fade(told, 181000, 0)).toBe(told)
+  expect(fade(told, 181001, 0)).toEqual({ state: 'lost', waitingFor: '', at: 181001 })
+  // Back from the computer's sleep at 900000: the other session has its three minutes from then.
+  expect(fade(told, 905000, 900000)).toBe(told)
+  expect(fade({ state: 'waiting', waitingFor: '', at: 1000 }, 905000, 0)?.state).toBe('waiting')
+  expect(fade({ state: 'idle', waitingFor: '', at: 1000 }, 905000, 0)?.state).toBe('idle')
+  // `lost` is not a word that another session may leave.
+  expect(readTold({ state: 'lost', waitingFor: '', at: 5 })).toBeUndefined()
 })
 
 test('a store word of no known kind is not passed on', () => {
