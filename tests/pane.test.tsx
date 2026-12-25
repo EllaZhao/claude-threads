@@ -1007,3 +1007,11 @@ test('in English no word of the pane is Chinese, on the list or on the page of a
   expect(pinned.at(-1)).toMatch(/\/threads/)
   expect(pinned.join('')).not.toMatch(/\p{Script=Han}/u)
 })
+
+test('the note on a message stays short: every message pays for it', async ($, on) => {
+  const sent = engine(on)
+  await $.session.start(START)
+  for (const text of ['first', 'second']) await $.prompt.submit({ text, wait: false, origin: { kind: 'composer' } } as never)
+  // The first one also asks for the earlier questions; the second names the thread that is open.
+  expect(sent[1]?.context.at(-1)?.length ?? 9999).toBeLessThan(1500)
+})

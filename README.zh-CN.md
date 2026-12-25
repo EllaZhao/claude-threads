@@ -79,7 +79,7 @@ echo '{"language":"English"}' | claude plugin configure threads@claude-threads -
 - mod 不发起网络请求，不启动其他程序。
 - 会话记录中保存问题的标题、状态、说明，以及每条消息的前 240 个字符。
 - `~/.claude/plugins/store/` 保存会话间共享的数据：编号、状态、时间，以及 Side chat 中 Claude 的说明。用户输入的原文不会写入该目录，但 Claude 的说明可能复述其中的内容。
-- 每条消息附带至少 1,700 个字符的指令，随其他未完成的问题增加，计入 token 用量。
+- 每条消息附带至少 1,390 个字符的指令，随其他未完成的问题增加，计入 token 用量。
 
 详见[数据与隐私](docs/architecture.zh-CN.md#5-数据与隐私)。
 

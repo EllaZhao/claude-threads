@@ -6,7 +6,7 @@ Status: **In force**, **Tentative** (may change while working on it; record the 
 
 | # | Status | Since | Decision | Reason | Cost |
 | --- | --- | --- | --- | --- | --- |
-| 1 | In force | | Claude reports the status of each thread. The mod does not work it out from the text. | Whether a message answers an open question cannot be told reliably from its words. | Each message carries at least 1,700 characters of instructions, and Claude can judge wrongly. |
+| 1 | In force | | Claude reports the status of each thread. The mod does not work it out from the text. | Whether a message answers an open question cannot be told reliably from its words. | Each message carries at least 1,390 characters of instructions, and Claude can judge wrongly. |
 | 2 | In force | | A thread still **In progress** when the turn ends turns into **No result**, under **Needs attention**. | A missing report should be visible, not hidden. | A thread Claude did finish shows a gap when it forgot to report. |
 | 3 | In force | 1.4.4 | A waiting thread holds one decision. | The second of two questions in one reply gets forgotten. | More rows, and Claude has to split them. |
 | 4 | In force | 1.4.0 | Whether a started session waits on the user comes from that session's engine. It is laid over the thread's status and never stored as it. | While a permission dialog is open, no turn runs that could report it. When the session goes on, the thread falls back to what it was. | Two sources for one row. A session that was killed leaves its last state behind (see 21). |
