@@ -98,7 +98,6 @@ echo '{"language":"English"}' | claude plugin configure threads@claude-threads -
 以下内容已有自动化测试，但未在实际应用中确认：
 
 - 桌面应用：「询问结果」按钮和对话中的「查看」按钮。
-- 英文界面：较长的标签在窄面板中的显示效果。
 - 子会话：能否识别被强制终止的会话。
 - 移动端：消息记录、对话中的卡片和消息跳转。
 - Claude Projects：coordinator 转交的任务。
