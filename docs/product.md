@@ -44,11 +44,13 @@ Claude Code organizes work by session and by step. It has no list of the questio
 
 ### Alerts
 
+The labels are given by their English names; the README lists the [labels in the interface](../README.md#interface-labels).
+
 | Condition | Label | Handled in |
 | --- | --- | --- |
-| Claude requests a decision | 待回答 | The pane or the main prompt box |
-| A turn ended, was interrupted or failed without a report | 无结果 | The pane |
-| A started session requires approval or an answer | 待授权, 待回答 | The started session |
+| Claude requests a decision | Needs an answer | The pane or the main prompt box |
+| A turn ended, was interrupted or failed without a report | No result | The pane |
+| A started session requires approval or an answer | Needs approval, Needs an answer | The started session |
 
 An alert moves the thread to the top of the pane and updates the count in the status bar. All other changes update the list only. There is no system notification and no sound, and a closed pane does not reopen by itself.
 
@@ -57,13 +59,13 @@ An alert moves the thread to the top of the pane and updates the count in the st
 | ID | Requirement | Acceptance criterion |
 | --- | --- | --- |
 | R1 | Record every message typed by the user as a thread | The message appears in the pane when it is sent |
-| R2 | Report a status and a result in every turn | After the turn, the thread is 已完成, 待回答, 后台运行 or 无结果, unless a subagent is still running |
-| R3 | One decision per thread | A reply with two decisions produces two threads in 待回答 |
-| R4 | Answer from the list | Selecting an option sends it and moves the thread out of 待处理, unless a started session of that thread is also waiting |
-| R5 | Show waiting sessions | The thread moves to 待处理 within about 5 seconds, without a turn in the main conversation |
-| R6 | Synchronize side chats | A thread that was 待回答 or 无结果 shows the result from the side chat in the original pane, unless it has changed there in the meantime |
+| R2 | Report a status and a result in every turn | After the turn, the thread is **Done**, **Needs an answer**, **In background** or **No result**, unless a subagent is still running |
+| R3 | One decision per thread | A reply with two decisions produces two threads labelled **Needs an answer** |
+| R4 | Answer from the list | Selecting an option sends it and moves the thread out of **Needs attention**, unless a started session of that thread is also waiting |
+| R5 | Show waiting sessions | The thread moves to **Needs attention** within about 5 seconds, without a turn in the main conversation |
+| R6 | Synchronize side chats | A thread labelled **Needs an answer** or **No result** shows the result from the side chat in the original pane, unless it has changed there in the meantime |
 | R7 | Keep typed text local to its session | The shared store contains no text typed by the user and no conversation text from started sessions |
-| R8 | Request a missing result | 询问结果 asks Claude for the result and moves the thread to 进行中 |
+| R8 | Request a missing result | **Request result** asks Claude for the result and moves the thread to **In progress** |
 | R9 | Leave archiving to the user | Only the user archives a thread or restores it; a report cannot |
 | R10 | Keep threads with the conversation | Resuming a session restores its threads |
 | R11 | Never block the conversation | An error in the mod does not stop a message, a turn or a tool call |

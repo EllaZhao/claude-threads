@@ -26,12 +26,12 @@
     {"x": 26, "y": 356, "tone": "user", "icon": "person", "name": {"en": "Send messages", "zh": "发送消息"}, "text": {"en": "prompt box, phone or web", "zh": "输入框、手机或网页"}},
     {"x": 256, "y": 136, "tone": "mod", "icon": "pane", "name": {"en": "Interface", "zh": "界面层"}, "text": {"en": "pane, card, status bar", "zh": "面板、卡片、状态栏"}},
     {"x": 256, "y": 246, "tone": "mod", "icon": "decision", "name": {"en": "State model", "zh": "状态模型"}, "text": {"en": "computes each status", "zh": "计算每个问题的状态"}},
-    {"x": 256, "y": 356, "tone": "mod", "icon": "step", "name": {"en": "Hooks, report tool", "zh": "钩子与 report 工具"}, "text": {"en": "events, reports, timer", "zh": "事件、报告、定时读写"}},
+    {"x": 256, "y": 356, "tone": "mod", "icon": "step", "name": {"en": "Hooks, report tool", "zh": "Hook 与 report 工具"}, "text": {"en": "events, reports, timer", "zh": "事件、报告、timer"}},
     {"x": 486, "y": 356, "tone": "ai", "icon": "ai", "name": {"en": "Process and report", "zh": "处理并报告"}, "text": {"en": "receives message, guidance", "zh": "接收消息与附带指令"}},
     {"x": 716, "y": 246, "tone": "other", "icon": "ai", "name": {"en": "Started session", "zh": "子会话"}, "text": {"en": "own instance of the mod", "zh": "运行独立的 mod 实例"}},
     {"x": 776, "y": 356, "tone": "other", "icon": "ai", "name": "Side chat", "text": {"en": "starts as a copy", "zh": "从副本初始化"}, "w": 140},
     {"x": 26, "y": 506, "tone": "disk", "icon": "page", "name": {"en": "Transcript", "zh": "会话记录"}, "text": {"en": "threads, for resuming", "zh": "保存问题列表，用于恢复"}},
-    {"x": 486, "y": 506, "tone": "disk", "icon": "store", "name": {"en": "Shared store", "zh": "共享存储"}, "text": {"en": "States and results between sessions; typed text is excluded.", "zh": "在会话之间传递状态和结果，不含输入原文"}, "w": 430}
+    {"x": 486, "y": 506, "tone": "disk", "icon": "store", "name": {"en": "Shared store", "zh": "Shared store"}, "text": {"en": "States and results between sessions; typed text is excluded.", "zh": "在会话之间传递状态和结果，不含输入原文"}, "w": 430}
   ],
   "lines": [
     {"points": [[256, 161], [226, 161]]},

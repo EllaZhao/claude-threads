@@ -67,7 +67,7 @@
     },
     {
       "id": "shared",
-      "label": "共享存储",
+      "label": "Shared store",
       "order": 2,
       "tone": "cat-4",
       "evidence": [

@@ -1,4 +1,4 @@
-# 分派提示词
+# 分派 prompt
 
 [English](dispatch-prompt.md) · [README](../README.zh-CN.md)
 

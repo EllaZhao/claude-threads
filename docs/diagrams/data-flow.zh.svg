@@ -3,7 +3,7 @@
   <desc>各存储位置保留的数据，以及会话间传递的数据。</desc>
   <!-- diagram-spec-id: data-flow -->
   <!-- diagram-view-id: main -->
-  <!-- diagram-spec-sha256: 17b085e1fc2e3a714f852ff6f75f3bcd19895095b571b3811366bc003e761b6d -->
+  <!-- diagram-spec-sha256: 82b0eb366165619fd151def0a347e64cdc2e40ff90ff86ce216376633e4c1fed -->
   <!-- diagram-layout: tb-airy-wrapped; aspect=1.8; rendered-min-font=12px -->
   <!-- grid-cols: 24,65.33,336,648 -->
   <!-- tokens: edfb8845991402ac -->
@@ -74,8 +74,8 @@
     <rect x="77.33" y="409" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
     <path d="M 83.33,416 C 83.33,413.5 93.33,413.5 93.33,416 C 93.33,418.5 83.33,418.5 83.33,416 V 424 C 83.33,426.5 93.33,426.5 93.33,424 V 416" fill="none" stroke="var(--c-cat-4-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="107.33" y="425" font-size="14" font-weight="600" fill="var(--c-text)">Side chat</text>
-    <rect x="239.33" y="410" width="64" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
-    <text x="271.33" y="424" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">共享存储</text>
+    <rect x="203.81" y="410" width="99.52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <text x="253.57" y="424" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">Shared store</text>
     <line x1="79.33" y1="434" x2="299.33" y2="434" stroke="var(--c-line)"/>
     <text x="79.33" y="453" font-size="12" font-weight="400" fill="var(--c-text-2)">编号、状态、时间</text>
     <text x="79.33" y="473" font-size="12" font-weight="400" fill="var(--c-text-2)">Claude 的说明</text>
@@ -85,8 +85,8 @@
     <rect x="660" y="230" width="22" height="22" rx="6" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
     <path d="M 666,237 C 666,234.5 676,234.5 676,237 C 676,239.5 666,239.5 666,237 V 245 C 666,247.5 676,247.5 676,245 V 237" fill="none" stroke="var(--c-cat-4-text)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="690" y="246" font-size="14" font-weight="600" fill="var(--c-text)">子会话</text>
-    <rect x="822" y="231" width="64" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
-    <text x="854" y="245" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">共享存储</text>
+    <rect x="786.48" y="231" width="99.52" height="20" rx="10" fill="color-mix(in srgb, var(--c-cat-4) 14%, var(--c-card))"/>
+    <text x="836.24" y="245" font-size="12" font-weight="500" text-anchor="middle" fill="var(--c-cat-4-text)">Shared store</text>
     <line x1="662" y1="255" x2="882" y2="255" stroke="var(--c-line)"/>
     <text x="662" y="274" font-size="12" font-weight="400" fill="var(--c-text-2)">编号、状态、等待类型、时间</text>
     <text x="662" y="294" font-size="12" font-weight="400" fill="var(--c-text-2)">不含对话内容</text>

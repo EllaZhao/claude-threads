@@ -32,7 +32,7 @@
   ],
   "cards": [
     {"x": 84, "y": 139, "tone": "user", "icon": "person", "name": {"en": "Submit a question", "zh": "提交问题"}, "text": {"en": "more at any time", "zh": "可随时追加"}},
-    {"x": 314, "y": 139, "tone": "mod", "icon": "pane", "name": {"en": "Create a record", "zh": "创建记录"}, "text": {"en": "status: 排队中 (queued)", "zh": "状态：排队中"}},
+    {"x": 314, "y": 139, "tone": "mod", "icon": "pane", "name": {"en": "Create a record", "zh": "创建记录"}, "text": {"en": "status: Queued", "zh": "状态：排队中"}},
     {"x": 544, "y": 139, "tone": "ai", "icon": "ai", "name": {"en": "Identify, process", "zh": "识别并处理"}, "text": {"en": "match to a question", "zh": "判断消息所属的问题"}},
     {"x": 774, "y": 239, "tone": "other", "icon": "ai", "name": {"en": "Execute separately", "zh": "独立执行"}, "text": {"en": "main session stays free", "zh": "不占用主会话"}},
     {"x": 544, "y": 339, "tone": "ai", "icon": "page", "name": {"en": "Report status", "zh": "报告状态"}, "text": {"en": "progress, result, question", "zh": "进展、结果或提问"}},

@@ -43,26 +43,28 @@ Mods run in the terminal, the Code tab of the desktop app and the VS Code extens
 | --- | --- |
 | Open the pane | It opens with the first message; `/threads` opens it again |
 | Answer a decision | Select an option in the list, or open the thread and reply; an answer in the main prompt box also works |
-| Request a missing result | Select 询问结果 |
-| Handle a waiting session | Select 打开子会话, then approve or answer in that session |
-| Close a thread | Open it and select 归档 |
+| Request a missing result | Select **Request result** |
+| Handle a waiting session | Select **Open session**, then approve or answer in that session |
+| Close a thread | Open it and select **Archive** |
 
 To use one conversation only for dispatching work to other sessions, see the [dispatch prompt](docs/dispatch-prompt.md).
 
 ### Interface labels
 
-| Label | Meaning | Group |
-| --- | --- | --- |
-| 待回答 | Waiting for an answer | 待处理 (needs attention) |
-| 待授权 | A started session is waiting for approval | 待处理 (needs attention) |
-| 无结果 | The turn ended without a report | 待处理 (needs attention) |
-| 排队中 | Not yet passed to Claude | 进行中 (in progress) |
-| 进行中 | Claude is working on it | 进行中 (in progress) |
-| 后台运行 | Work continues after the turn | 进行中 (in progress) |
-| 已完成 | A result was reported | 已完成 (done) |
-| 已归档 | Archived by hand | 已归档 (archived) |
+The documents use the English names below.
 
-Buttons: 查看 (view), 询问结果 (request the result), 打开子会话 (open the started session), 在对话中查看 (show in the conversation), 归档 (archive), 取消归档 (unarchive), 归档会话 (archive the session), 返回 (back), 发送 (send).
+| Label | English name | Meaning | Group |
+| --- | --- | --- | --- |
+| 待回答 | Needs an answer | Waiting for an answer | 待处理 (Needs attention) |
+| 待授权 | Needs approval | A started session is waiting for approval | 待处理 (Needs attention) |
+| 无结果 | No result | The turn ended without a report | 待处理 (Needs attention) |
+| 排队中 | Queued | Not yet passed to Claude | 进行中 (In progress) |
+| 进行中 | In progress | Claude is working on it | 进行中 (In progress) |
+| 后台运行 | In background | Work continues after the turn | 进行中 (In progress) |
+| 已完成 | Done | A result was reported | 已完成 (Done) |
+| 已归档 | Archived | Archived by hand | 已归档 (Archived) |
+
+Buttons: 查看 (View), 询问结果 (Request result), 打开子会话 (Open session), 在对话中查看 (Show in conversation), 归档 (Archive), 取消归档 (Unarchive), 归档会话 (Archive session), 返回 (Back), 发送 (Send).
 
 ## Data and privacy
 
@@ -80,7 +82,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 - Statuses come from Claude and can be wrong or missing. Outside auto mode, the tool `mcp__threads__report` may need approval.
 - Only local sessions that Claude starts from the main conversation in the desktop app are linked. Cloud and SSH sessions are not.
 - A started session that is killed keeps its last state until its thread is archived or the session is opened again.
-- Side chats synchronize one way, to the original conversation, and only for threads that were 待回答 or 无结果 when the side chat was opened.
+- Side chats synchronize one way, to the original conversation, and only for threads labelled **Needs an answer** or **No result** when the side chat was opened.
 - When a reply is sent from the pane over Remote Control, Claude cannot start a session in that turn. Use the main prompt box instead.
 - Above 50 threads, the earliest finished and archived ones are removed.
 
@@ -88,7 +90,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 
 Covered by automated tests, but not confirmed in the running app:
 
-- Desktop app: appearance of the 待授权 row, the 打开子会话 button, list buttons, pane resizing and side chat results.
+- Desktop app: appearance of the **Needs approval** row, the **Open session** button, list buttons, pane resizing and side chat results.
 - Mobile: message recording, cards in the conversation and jumping to a message.
 - Claude Projects: tasks passed on by the coordinator.
 

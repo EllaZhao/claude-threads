@@ -6,7 +6,7 @@
   "kind": "card-flow",
   "direction": "TB",
   "layout": {
-    "nodeWidth": 192,
+    "nodeWidth": 204,
     "nodeSpacing": 40,
     "layerSpacing": 60
   },
@@ -42,7 +42,7 @@
         ]
       },
       "target": {
-        "width": 940,
+        "width": 990,
         "preferredAspectRatio": 1.1,
         "maxAspectRatio": 3,
         "minRenderedFontSize": 12
@@ -93,7 +93,7 @@
   "nodes": [
     {
       "id": "queued",
-      "label": "排队中",
+      "label": "queued",
       "lane": "active",
       "order": 0,
       "status": "current",
@@ -101,7 +101,7 @@
       "rows": [
         {
           "kind": "note",
-          "text": "queued: not delivered"
+          "text": "Queued"
         }
       ],
       "evidence": [
@@ -110,7 +110,7 @@
     },
     {
       "id": "working",
-      "label": "进行中",
+      "label": "working",
       "lane": "active",
       "order": 1,
       "status": "current",
@@ -118,7 +118,7 @@
       "rows": [
         {
           "kind": "note",
-          "text": "working: processing"
+          "text": "In progress"
         }
       ],
       "evidence": [
@@ -127,7 +127,7 @@
     },
     {
       "id": "background",
-      "label": "后台运行",
+      "label": "background",
       "lane": "active",
       "order": 2,
       "status": "current",
@@ -135,7 +135,7 @@
       "rows": [
         {
           "kind": "note",
-          "text": "background: after turn"
+          "text": "In background"
         }
       ],
       "evidence": [
@@ -144,7 +144,7 @@
     },
     {
       "id": "waiting",
-      "label": "待回答",
+      "label": "waiting",
       "lane": "due",
       "order": 3,
       "status": "current",
@@ -152,7 +152,7 @@
       "rows": [
         {
           "kind": "note",
-          "text": "waiting: for a decision"
+          "text": "Needs an answer"
         }
       ],
       "evidence": [
@@ -161,7 +161,7 @@
     },
     {
       "id": "miss",
-      "label": "无结果",
+      "label": "miss",
       "lane": "due",
       "order": 4,
       "status": "current",
@@ -169,7 +169,7 @@
       "rows": [
         {
           "kind": "note",
-          "text": "miss: no report"
+          "text": "No result"
         }
       ],
       "evidence": [
@@ -178,7 +178,7 @@
     },
     {
       "id": "finished",
-      "label": "已完成",
+      "label": "done",
       "lane": "done",
       "order": 5,
       "status": "current",
@@ -186,7 +186,7 @@
       "rows": [
         {
           "kind": "note",
-          "text": "done: result available"
+          "text": "Done"
         }
       ],
       "evidence": [
@@ -195,7 +195,7 @@
     },
     {
       "id": "resolved",
-      "label": "已归档",
+      "label": "resolved",
       "lane": "arch",
       "order": 6,
       "status": "current",
@@ -203,7 +203,7 @@
       "rows": [
         {
           "kind": "note",
-          "text": "resolved: set manually"
+          "text": "Archived"
         }
       ],
       "evidence": [

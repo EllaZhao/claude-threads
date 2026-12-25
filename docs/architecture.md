@@ -62,17 +62,17 @@ Replies sent from the pane do not trigger the mod's own `prompt.submit` hook. Th
 
 ![Status transitions of a thread](diagrams/status-flow.en.svg)
 
-| Status | Label | Group | Set by |
+| Status | Label (English name) | Group | Set by |
 | --- | --- | --- | --- |
-| `queued` | 排队中 | 进行中 | New message or reply from the pane |
-| `working` | 进行中 | 进行中 | Delivery of the message, or a report |
-| `background` | 后台运行 | 进行中 | Report |
-| `waiting` | 待回答 | 待处理 | Report |
-| `miss` | 无结果 | 待处理 | End, interruption or failure of a turn without a report |
-| `done` | 已完成 | 已完成 | Report, or unarchiving |
-| `resolved` | 已归档 | 已归档 | User only |
+| `queued` | Queued | In progress | New message or reply from the pane |
+| `working` | In progress | In progress | Delivery of the message, or a report |
+| `background` | In background | In progress | Report |
+| `waiting` | Needs an answer | Needs attention | Report |
+| `miss` | No result | Needs attention | End, interruption or failure of a turn without a report |
+| `done` | Done | Done | Report, or unarchiving |
+| `resolved` | Archived | Archived | User only |
 
-The figure shows the usual path. From any status, a report can set `working`, `background`, `waiting` or `done`, a reply from the pane returns any thread to `queued`, and the user can archive a thread in any status.
+The [README](../README.md#interface-labels) lists the labels as the pane shows them. The figure shows the usual path. From any status, a report can set `working`, `background`, `waiting` or `done`, a reply from the pane returns any thread to `queued`, and the user can archive a thread in any status.
 
 Threads stay `working` when a turn ends normally while a subagent is still running. Results from a side chat can also set a status (section 4.5).
 
@@ -84,14 +84,14 @@ Claude calls `mcp__threads__report` to change a thread (`id`), join it to anothe
 
 1. Claude ends the prompt of the new session with the mark. The hook on `start_session` reads it and links the session to the thread. A later `SendMessage` to that session links it to the thread of the current turn as well.
 2. The started session reads the mark from its first prompt and writes its engine state to the shared store.
-3. The main session reads the state. While the started session waits, its thread is shown in 待处理.
+3. The main session reads the state. While the started session waits, its thread is shown in **Needs attention**.
 4. When the app passes reports of started sessions to the main session, the mod tells Claude which threads they belong to.
 
 The waiting state is overlaid when the pane is rendered and does not change the stored status (decision 4). Without a mark, the session is linked to the thread of the current turn and its state is not shown. A session that is killed keeps its last state.
 
 ### 4.5 Side chats
 
-A side chat writes the status and Claude's note for threads that were 待回答 or 无结果 when it was opened. The original session accepts a result only if the thread has not changed there in the meantime (decision 9). Synchronization is one-way.
+A side chat writes the status and Claude's note for threads labelled **Needs an answer** or **No result** when it was opened. The original session accepts a result only if the thread has not changed there in the meantime (decision 9). Synchronization is one-way.
 
 ### 4.6 Projects
 
@@ -125,7 +125,7 @@ In a project session on the local computer, the mod removes the wrapper that Pro
 | `command.run` on `/threads` | Open the pane |
 | `ui.render` | Draw the pane and the report card |
 
-打开子会话 calls the app's `open_session_in` tool (decision 17). Options, replies, 询问结果 and 归档会话 submit a message in the user's name, and only after a click or Enter. Thread titles are passed to Claude as labels, not as instructions.
+**Open session** calls the app's `open_session_in` tool (decision 17). Options, replies, **Request result** and **Archive session** submit a message in the user's name, and only after a click or Enter. Thread titles are passed to Claude as labels, not as instructions.
 
 ## 7. Verification
 
