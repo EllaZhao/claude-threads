@@ -88,7 +88,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 ## Limitations
 
 - Alerts appear only in the pane and the status bar. There is no system notification and no sound.
-- Statuses come from Claude and can be wrong or missing. Outside auto mode, the tool `mcp__threads__report` may need approval.
+- Statuses come from Claude and can be wrong or missing. Outside auto mode, the tool `mcp__threads__report` may need approval; to allow it without asking, add `"mcp__threads__report"` to `permissions.allow` in `~/.claude/settings.json`.
 - Only local sessions that Claude starts from the main conversation in the desktop app are linked. Cloud and SSH sessions are not.
 - A started session that is killed while it works or waits is shown as out of reach only after about 3 minutes. One that runs version 1.4.7 or earlier of the mod keeps its last state.
 - Side chats synchronize one way, to the original conversation, and only for threads labelled **Needs an answer** or **No result** when the side chat was opened.

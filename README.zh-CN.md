@@ -86,7 +86,7 @@ echo '{"language":"English"}' | claude plugin configure threads@claude-threads -
 ## 限制
 
 - 提醒仅出现在面板和状态栏中，不发送系统通知，也不播放声音。
-- 状态由 Claude 报告，可能有误或缺失。非 auto mode 下，调用 `mcp__threads__report` 工具可能需要授权。
+- 状态由 Claude 报告，可能有误或缺失。非 auto mode 下，调用 `mcp__threads__report` 工具可能需要授权；如需免除确认，将 `"mcp__threads__report"` 加入 `~/.claude/settings.json` 的 `permissions.allow`。
 - 仅关联 Claude 在桌面应用的主对话中创建的本地子会话，不支持云端和 SSH 会话。
 - 子会话在执行或等待时被强制终止，约 3 分钟后才显示为「已失联」。使用 1.4.7 或更早版本 mod 的子会话会保留最后的状态。
 - Side chat 仅向原对话单向同步，且仅限其打开时处于「待回答」或「无结果」状态的问题。
