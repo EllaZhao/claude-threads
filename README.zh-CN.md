@@ -97,9 +97,9 @@ echo '{"language":"English"}' | claude plugin configure threads@claude-threads -
 
 以下内容已有自动化测试，但未在实际应用中确认：
 
-- 桌面应用：「待授权」行、「打开子会话」按钮、列表按钮、面板缩放和 Side chat 结果的显示效果。
+- 桌面应用：除「打开子会话」外的列表按钮、面板缩放和 Side chat 结果的显示效果。
 - 英文界面：较长的标签在窄面板中的显示效果。
-- 子会话：能否识别被强制终止的会话，以及等待授权的会话是否不会被误判。
+- 子会话：能否识别被强制终止的会话。
 - 移动端：消息记录、对话中的卡片和消息跳转。
 - Claude Projects：coordinator 转交的任务。
 

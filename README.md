@@ -99,9 +99,9 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 
 Covered by automated tests, but not confirmed in the running app:
 
-- Desktop app: appearance of the **Needs approval** row, the **Open session** button, list buttons, pane resizing and side chat results.
+- Desktop app: appearance of the list buttons other than **Open session**, pane resizing and side chat results.
 - English interface: appearance of the longer labels in a narrow pane.
-- Started sessions: detection of a killed session, and that a session waiting for approval is not taken for one.
+- Started sessions: detection of a killed session.
 - Mobile: message recording, cards in the conversation and jumping to a message.
 - Claude Projects: tasks passed on by the coordinator.
 
