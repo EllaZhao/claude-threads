@@ -99,7 +99,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 
 Covered by automated tests, but not confirmed in the running app:
 
-- Desktop app: appearance of the list buttons other than **Open session**, pane resizing and side chat results.
+- Desktop app: the **Request result** button, the **View** button in the conversation, and side chat results.
 - English interface: appearance of the longer labels in a narrow pane.
 - Started sessions: detection of a killed session.
 - Mobile: message recording, cards in the conversation and jumping to a message.
