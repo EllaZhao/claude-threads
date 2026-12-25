@@ -87,6 +87,13 @@ for (const path of markdown.filter(one => one.endsWith('.zh-CN.md'))) {
   for (const key of Object.keys(en)) if (en[key] !== zh[key]) fail(path, 0, `${key} differ from ${english}`)
 }
 
+// An English document or figure shows Chinese only in the link to its Chinese version. DESIGN.md is Chinese.
+for (const path of files.filter(one => (one.endsWith('.md') && !one.endsWith('.zh-CN.md') && one !== 'DESIGN.md') || /\.en\.(?:svg|json)$/.test(one))) {
+  eachLine(path, (line, n) => {
+    if (/\p{Script=Han}/u.test(line.replace(/\[简体中文\]\([^)]*\.zh-CN\.md\)/g, ''))) fail(path, n, 'Chinese in an English document')
+  })
+}
+
 // 4. Each figure keeps its description beside it, in both languages.
 const figures = files.filter(path => path.startsWith('docs/diagrams/'))
 const bare = text => text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, '')

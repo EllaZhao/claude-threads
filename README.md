@@ -61,20 +61,20 @@ Titles and notes are written by Claude in the language of the conversation. Note
 
 ### Interface labels
 
-The English interface and the documents use the English names below.
+The documents use the names of the English interface:
 
-| Label | English name | Meaning | Group |
-| --- | --- | --- | --- |
-| 待回答 | Needs an answer | Waiting for an answer | 待处理 (Needs attention) |
-| 待授权 | Needs approval | A started session is waiting for approval | 待处理 (Needs attention) |
-| 无结果 | No result | The turn ended without a report | 待处理 (Needs attention) |
-| 排队中 | Queued | Not yet passed to Claude | 进行中 (In progress) |
-| 进行中 | In progress | Claude is working on it | 进行中 (In progress) |
-| 后台运行 | In background | Work continues after the turn | 进行中 (In progress) |
-| 已完成 | Done | A result was reported | 已完成 (Done) |
-| 已归档 | Archived | Archived by hand | 已归档 (Archived) |
+| Label | Meaning | Group |
+| --- | --- | --- |
+| Needs an answer | Waiting for an answer | Needs attention |
+| Needs approval | A started session is waiting for approval | Needs attention |
+| No result | The turn ended without a report | Needs attention |
+| Queued | Not yet passed to Claude | In progress |
+| In progress | Claude is working on it | In progress |
+| In background | Work continues after the turn | In progress |
+| Done | A result was reported | Done |
+| Archived | Archived by hand | Archived |
 
-Buttons: 查看 (View), 询问结果 (Request result), 打开子会话 (Open session), 在对话中查看 (Show in conversation), 归档 (Archive), 取消归档 (Unarchive), 归档会话 (Archive session), 返回 (Back), 发送 (Send).
+Buttons: View, Request result, Open session, Show in conversation, Archive, Unarchive, Archive session, Back, Send.
 
 ## Data and privacy
 
