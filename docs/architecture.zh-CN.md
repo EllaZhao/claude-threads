@@ -34,13 +34,14 @@ Claude Code 在每个会话中将 mod 作为一个 hook 模块加载，没有独
 
 ## 3. 模块
 
-依赖为单向：`register.tsx` → `board.ts`、`icons.ts` → `types/index.d.ts`。
+依赖为单向：`register.tsx` → `board.ts`、`icons.ts` → `types/index.d.ts`。`register.tsx` 和 `board.ts` 还使用 `words.ts`。
 
 | 文件 | 职责 |
 | --- | --- |
 | `hooks/register.tsx` | Hook、存储、timer、`report` 工具、给 Claude 的指令、界面渲染 |
 | `hooks/board.ts` | 状态模型：纯函数，不调用引擎 |
 | `hooks/icons.ts` | 图标路径与颜色 |
+| `hooks/words.ts` | 中文和英文的界面文字，由 `plugin.json` 中的 `language` 选项选定 |
 | `types/index.d.ts` | 存储状态的类型定义 |
 | `tests/` | 状态模型测试，以及基于模拟引擎的 hook 与渲染测试 |
 
@@ -56,7 +57,7 @@ Claude Code 在每个会话中将 mod 作为一个 hook 模块加载，没有独
 2. mod 附加给 Claude 的指令，包括问题编号、其他未完成的问题和待回答的提问。指令要求 Claude 随第一批工具调用报告概括任务的标题，以替换初始标题。
 3. 引擎不提供统一编号，因此由 `session.append` 根据文本将送达的消息与排队中的问题匹配。
 
-从面板发送的回复不会触发 mod 自身的 `prompt.submit` hook，因此直接更新问题，且不附带指令。
+从面板发送的回复不会触发 mod 自身的 `prompt.submit` hook，因此直接更新问题，且不附带指令。回复以问题的标题和编号开头；无论选用哪种语言，中文和英文两种格式均可识别。
 
 ### 4.2 状态模型
 

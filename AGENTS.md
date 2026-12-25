@@ -20,7 +20,7 @@ The [architecture](docs/architecture.md#1-overview) defines the terms, [DESIGN.m
 
 ## 3. Interface
 
-- Follow [DESIGN.md](DESIGN.md) for order, spacing, colour, icons and wording. Interface text is Chinese.
+- Follow [DESIGN.md](DESIGN.md) for order, spacing, colour, icons and wording. Interface text is in `hooks/words.ts`, in Chinese (the default) and English; change both together (decision 22).
 - No width computed from the pane's columns; no render hook on the user's message rows (decisions 7 and 11).
 - A change to the look or the structure of the pane needs the maintainer's agreement first, with a picture of before and after.
 
@@ -49,7 +49,7 @@ Tests cannot show how the pane looks in an app. Name what was not checked there,
 - Where two disagree: this file, then the document that holds the subject, then the decisions. Correct the wrong one in the same change.
 - Product and architecture describe the current code and change with it, in the same commit. They state no version of the mod and no date: the version is in `.claude-plugin/plugin.json`, the history in git. Name a version only where it is the point: a requirement, something observed in one version of an app, or since when a decision holds.
 - README, product, architecture and dispatch prompt exist in English and Chinese (`*.zh-CN.md`). Write the English first, and change both in one commit. The rules, decisions and workflow are English only, DESIGN.md Chinese only.
-- English documents and figures contain no Chinese. They give the labels of the pane by the English names in the [README](README.md#interface-labels). Only that list, the illustration of the pane and the links to the Chinese versions show Chinese.
+- English documents and figures contain no Chinese. They give the labels of the pane by the English names in the [README](README.md#interface-labels). Only that list and the links to the Chinese versions show Chinese.
 - Chinese documents are written in Chinese and keep these terms in English: hook, subagent, prompt, auto mode, coordinator, shared store, mark, timer. Words that the pane shows stay as [DESIGN.md](DESIGN.md) has them.
 - State only what the reader of that document needs. Special cases and algorithms go in code comments, reasons in the decisions.
 - Write in a neutral, professional register: no colloquial phrases, no second person (the user, or an imperative in instructions). In figures, areas show who acts, so labels carry no subject.

@@ -1,11 +1,20 @@
 {
   "name": "threads",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Tracks every question asked in one conversation in a side pane, and follows the sessions started for them.",
   "author": { "name": "EllaZhao", "url": "https://github.com/EllaZhao" },
   "repository": "https://github.com/EllaZhao/claude-threads",
   "license": "MIT",
   "engines": { "claude-code": ">=2.1.299" },
   "keywords": ["mod", "pane", "threads", "sessions"],
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Interface language / 界面语言",
+      "description": "Language of the pane. Titles and notes follow the language of the conversation.",
+      "options": ["中文", "English"],
+      "default": "中文"
+    }
+  }
 }

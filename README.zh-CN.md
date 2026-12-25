@@ -6,7 +6,7 @@ Claude Code mod，在侧边面板中跟踪对话里的每个问题，显示其�
 
 <img src="docs/images/pane.zh.svg" width="460" alt="Threads 面板示意图：两个问题待处理，一个后台运行，一个已完成">
 
-*示意图，非实际截图。界面仅提供中文，见[界面标签](#界面标签)。*
+*示意图，非实际截图。界面默认为中文，可[改为英文](#语言)。*
 
 ## 概述
 
@@ -49,6 +49,16 @@ mod 可在终端、桌面应用的 Code 标签页和 VS Code 扩展中运行（[
 
 如需将某个对话专门用于向其他会话分派任务，参见[分派 prompt](docs/dispatch-prompt.zh-CN.md)。
 
+### 语言
+
+界面默认为中文。如需使用英文，在 shell 中运行以下命令并重启 Claude Code，或在终端会话中通过 `/plugin configure threads@claude-threads` 设置：
+
+```bash
+echo '{"language":"English"}' | claude plugin configure threads@claude-threads --values-stdin
+```
+
+标题和说明由 Claude 以对话所用的语言撰写。mod 已写入问题的说明保留原来的语言。
+
 ### 界面标签
 
 | 标签 | 含义 | 分组 |
@@ -75,7 +85,6 @@ mod 可在终端、桌面应用的 Code 标签页和 VS Code 扩展中运行（[
 
 ## 限制
 
-- 界面仅提供中文。
 - 提醒仅出现在面板和状态栏中，不发送系统通知，也不播放声音。
 - 状态由 Claude 报告，可能有误或缺失。非 auto mode 下，调用 `mcp__threads__report` 工具可能需要授权。
 - 仅关联 Claude 在桌面应用的主对话中创建的本地子会话，不支持云端和 SSH 会话。
@@ -89,6 +98,7 @@ mod 可在终端、桌面应用的 Code 标签页和 VS Code 扩展中运行（[
 以下内容已有自动化测试，但未在实际应用中确认：
 
 - 桌面应用：「待授权」行、「打开子会话」按钮、列表按钮、面板缩放和 Side chat 结果的显示效果。
+- 英文界面：较长的标签在窄面板中的显示效果。
 - 子会话：能否识别被强制终止的会话，以及等待授权的会话是否不会被误判。
 - 移动端：消息记录、对话中的卡片和消息跳转。
 - Claude Projects：coordinator 转交的任务。

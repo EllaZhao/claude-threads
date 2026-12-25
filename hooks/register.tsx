@@ -5,6 +5,8 @@ import type { Board, Diag, Link, Status, Thread, View } from '../types'
 import { EMPTY, about, absorb, begin, capture, change, clip, cut, deliver, drop, endTurn, fade, find, gather, hear, held, isLeave, kept, keyFor, link, linkOf, move, openThreads, outgoing, readMark, readSent, readTold, readUpdates, report, reportedIn, say, settle, talk, threadOfKey, typedText, writeMark, writeReply } from './board'
 import { iconOf } from './icons'
 import type { IconName } from './icons'
+import { speak, words } from './words'
+import type { Words } from './words'
 
 const PANE = 'threads'
 const TOOL = 'mcp__threads__report'
@@ -20,11 +22,11 @@ const view = atom({ plugin: 'threads', key: 'view' } as const, { open: '', folde
 const diag = atom({ plugin: 'threads', key: 'diag' } as const, NO_DIAG, { shape: 'diag-3' })
 
 // Look (DESIGN.md): three text sizes, three gaps, color for a status alone.
-const GROUPS: readonly { name: string; label: string; holds: readonly Status[] }[] = [
-  { name: 'Waiting on you', label: '待处理', holds: ['waiting', 'miss'] },
-  { name: 'Working', label: '进行中', holds: ['working', 'background', 'queued'] },
-  { name: 'Idle', label: '已完成', holds: ['done'] },
-  { name: 'Resolved', label: '已归档', holds: ['resolved'] },
+const GROUPS: readonly { name: string; label: keyof Words['group']; holds: readonly Status[] }[] = [
+  { name: 'Waiting on you', label: 'attention', holds: ['waiting', 'miss'] },
+  { name: 'Working', label: 'progress', holds: ['working', 'background', 'queued'] },
+  { name: 'Idle', label: 'done', holds: ['done'] },
+  { name: 'Resolved', label: 'archived', holds: ['resolved'] },
 ]
 /** How much of the page one message takes: a share, so the surface refits it while the pane is dragged and no draw is needed. */
 const MESSAGE = '80%'
@@ -40,29 +42,27 @@ const bubbleOf = (surface: string): { borderColor: string; backgroundColor: stri
 // One mark and one word to each status, so none is told by its color alone.
 // The desktop app draws an icon (icons.ts) in place of the mark.
 const MARK: Record<Status, string> = { waiting: '✋', miss: '❗', working: '🔄', background: '⏳', queued: '🕒', done: '✅', resolved: '☑️' }
-const WORD: Record<Status, string> = { waiting: '待回答', miss: '无结果', working: '进行中', background: '后台运行', queued: '排队中', done: '已完成', resolved: '已归档' }
 const isWarned = (status: Status): boolean => status === 'waiting' || status === 'miss'
 type Threads = Pick<Board, 'threads'>
 /** Waiting on the person: by its own status, or because a session started for it waits on them. */
 const isDue = (all: Threads, one: Thread): boolean => isWarned(one.status) || held(all, one) !== undefined
 /** What a session waits for, in the pane's words. */
-const dueOf = (one: Link): string => (isLeave(one) ? '待授权' : '待回答')
+const dueOf = (one: Link): string => (isLeave(one) ? words().approval : words().status.waiting)
 /** The session a row speaks of in place of the thread: a question of Claude's own is not put aside for it. */
 const over = (all: Threads, one: Thread): Link | undefined => (one.status === 'waiting' ? undefined : held(all, one))
 const wordOf = (all: Threads, one: Thread): string => {
   const due = over(all, one)
-  return due ? dueOf(due) : WORD[one.status]
+  return due ? dueOf(due) : words().status[one.status]
 }
-const waitOf = (due: Link): string => `子会话${due.name === '' ? '' : `「${due.name}」`}等待${isLeave(due) ? '授权' : '回答'}`
+const waitOf = (due: Link): string => words().waits(due.name, isLeave(due))
 const noteOf = (all: Threads, one: Thread): string => {
   const due = held(all, one)
   if (!due) return one.note
-  return one.status === 'waiting' ? `${one.note}（另外，${waitOf(due)}）` : waitOf(due)
+  return one.status === 'waiting' ? words().also(one.note, waitOf(due)) : waitOf(due)
 }
 /** The status a row is drawn as: a session that waits on the person looks as a question does. */
 const lookOf = (all: Threads, one: Thread): Status => (over(all, one) ? 'waiting' : one.status)
-const STATE: Record<Link['state'], string> = { '': '已启动', busy: '进行中', waiting: '', idle: '本轮已结束', gone: '已关闭', lost: '已失联' }
-const stateOf = (one: Link): string => (one.state === 'waiting' ? dueOf(one) : STATE[one.state])
+const stateOf = (one: Link): string => (one.state === 'waiting' ? dueOf(one) : words().state[one.state])
 /** Said on a row only where its group does not say it already. */
 const isTold = (status: Status): boolean => status === 'working' || status === 'done' || status === 'resolved'
 const colorOf = (status: Status): 'warning' | 'success' | 'suggestion' | 'inactive' =>
@@ -83,16 +83,16 @@ const whyNot = (e: PromptSubmitInput): string => {
 
 const ago = (from: number, now: number): string => {
   const minutes = Math.max(0, Math.floor((now - from) / 60000))
-  if (minutes < 1) return '刚刚'
-  if (minutes < 60) return `${minutes} 分钟前`
-  return minutes < 1440 ? `${Math.floor(minutes / 60)} 小时前` : `${Math.floor(minutes / 1440)} 天前`
+  if (minutes < 1) return words().now
+  if (minutes < 60) return words().minutes(minutes)
+  return minutes < 1440 ? words().hours(Math.floor(minutes / 60)) : words().days(Math.floor(minutes / 1440))
 }
 
 const save = async ($: EngineInterface, by: (value: Board) => Board): Promise<Board> => {
   const id = await $.session.id()
   const value = await update($, board, now => by(settle(now, id)), { lasts: 'transcript' })
   const waiting = value.threads.filter(one => isDue(value, one)).length
-  $.ui.status(waiting > 0 ? `${waiting} 个问题待处理 (/threads)` : undefined)
+  $.ui.status(waiting > 0 ? `${words().attention(waiting)} (/threads)` : undefined)
   if (value.from) void quietly($, 'send', () => send($))
   return value
 }
@@ -356,17 +356,17 @@ const type = async ($: EngineInterface, value: string): Promise<void> => {
 
 /** Asks Claude to archive this session, in the person's name: the app keeps its own check. */
 const archiveSession = async ($: EngineInterface): Promise<void> => {
-  const { drop: refused } = await $.prompt.submit({ text: '归档这个会话', asUser: true, consent: 'Archive this session, pressed in the Threads pane' })
-  if (refused !== undefined) $.ui.toast(`发送失败：${refused}`)
+  const { drop: refused } = await $.prompt.submit({ text: words().archiveText, asUser: true, consent: 'Archive this session, pressed in the Threads pane' })
+  if (refused !== undefined) $.ui.toast(words().notSent(refused))
 }
 
 const answer = async ($: EngineInterface, thread: Thread, typed: string): Promise<void> => {
-  const words = typed.trim()
-  if (words === '') {
-    $.ui.toast('请输入内容后再发送')
+  const said = typed.trim()
+  if (said === '') {
+    $.ui.toast(words().nothingToSend)
     return
   }
-  const text = writeReply(thread, words)
+  const text = writeReply(thread, said)
   // Sent while the press is being answered, so it counts as the person's; it
   // may wait for a running turn to end, which the press does not.
   const sending = $.prompt.submit({
@@ -377,12 +377,12 @@ const answer = async ($: EngineInterface, thread: Thread, typed: string): Promis
   draft = ''
   await update($, view, (value): View => ({ ...value, sent: value.sent + 1, isTyped: false }))
   const now = await $.clock.now()
-  await save($, value => change(value, thread.id, one => say(move(one, 'queued', `用户：${clip(words, 120)}`, now), words, now, true)))
+  await save($, value => change(value, thread.id, one => say(move(one, 'queued', `${words().said}${clip(said, 120)}`, now), said, now, true)))
   void quietly($, 'reply', async () => {
     const { drop: refused } = await sending
     if (refused !== undefined) {
       await save($, value => change(value, thread.id, one => ({ ...thread, links: one.links, joined: one.joined })))
-      $.ui.toast(`发送失败：${refused}`)
+      $.ui.toast(words().notSent(refused))
       return
     }
     // This mod's own prompt.submit hook does not hear its own prompt.
@@ -400,21 +400,23 @@ const openSession = async ($: EngineInterface, one: Link): Promise<void> => {
     consent: 'Open the session in split view, pressed in the Threads pane',
   } as never) as Promise<{ deny?: string; isError?: boolean }>)
   if (opened === undefined || opened.deny !== undefined || opened.isError === true) {
-    $.ui.toast(`无法打开，请在侧边栏中打开子会话${one.name === '' ? '' : `「${one.name}」`}`)
+    $.ui.toast(words().cannotOpen(one.name))
   }
 }
 
 const jump = async ($: EngineInterface, uuid: string): Promise<void> => {
   const moved = await quietly($, 'scroll', () => $.ui.scroll({ to: { requestId: uuid }, block: 'start' }))
-  const deny = moved === undefined ? '当前界面不支持' : moved.deny
+  const deny = moved === undefined ? words().noJumpHere : moved.deny
   await see($, value => ({ ...value, scroll: deny ?? 'moved' }))
-  if (deny !== undefined) $.ui.toast(`无法跳转：${deny}`)
+  if (deny !== undefined) $.ui.toast(words().cannotJump(deny))
 }
 
-export const register: Register = on => {
+export const register: Register = (on, options) => {
+  speak(options.language)
+
   on('session.start', async ($, e, next) => {
     await quietly($, 'start', async () => {
-      await $.command.register({ name: 'threads', description: '打开问题进度面板' })
+      await $.command.register({ name: 'threads', description: words().command })
       const { tool } = await $.tool.register({
         name: 'report',
         title: 'Threads',
@@ -483,7 +485,7 @@ export const register: Register = on => {
     await update($, view, (value): View => leave(value))
     const pane = await openPane($)
 
-    return { text: pane === 'placed' ? '已打开 Threads 面板。' : `面板未能显示（${pane}）。`, isTextDisplayOnly: true }
+    return { text: pane === 'placed' ? words().opened : words().notOpened(pane), isTextDisplayOnly: true }
   })
 
   on('prompt.submit', async ($, e, next) => {
@@ -690,7 +692,7 @@ export const register: Register = on => {
               </Box>
               <Text dimColor wrap="truncate-end">{`${wordOf(all, one)} · ${noteOf(all, one)}`}</Text>
             </Box>
-            <Button key={`view:${one.id}`} label="查看" onPress={() => show($, one.id)} />
+            <Button key={`view:${one.id}`} label={words().view} onPress={() => show($, one.id)} />
           </Box>
         ))}
       </Box>
@@ -715,8 +717,8 @@ export const register: Register = on => {
       const status = waiting > 0 ? 'waiting' : 'working'
       return (
         <Box flexDirection="row" gap="xs" alignItems="center">
-          {icon(status, WORD[status], MARK[status])}
-          <Text>{waiting > 0 ? `${waiting} 个待处理` : `${openThreads(all).length} 个进行中`}</Text>
+          {icon(status, words().status[status], MARK[status])}
+          <Text>{waiting > 0 ? words().attentionShort(waiting) : words().progressShort(openThreads(all).length)}</Text>
         </Box>
       )
     }
@@ -736,8 +738,8 @@ export const register: Register = on => {
           {options.map((option, index) => (
             <Button key={`option:${one.id}:${index}`} label={option} variant={option === one.pick ? 'primary' : 'secondary'} onPress={() => answer($, one, option)} />
           ))}
-          {isAsking && <Button key={`ask:${one.id}`} label="询问结果" onPress={() => answer($, one, '目前进展如何？结果是什么？')} />}
-          {due && due.session !== '' && <Button key={`open:${one.id}:${due.session}`} label="打开子会话" onPress={() => openSession($, due)} />}
+          {isAsking && <Button key={`ask:${one.id}`} label={words().ask} onPress={() => answer($, one, words().askText)} />}
+          {due && due.session !== '' && <Button key={`open:${one.id}:${due.session}`} label={words().open} onPress={() => openSession($, due)} />}
         </Box>
       )
     }
@@ -751,26 +753,26 @@ export const register: Register = on => {
       return (
         <Box flexDirection="column" gap="xs" paddingX="xs" paddingBottom="sm">
             <Box flexDirection="row" gap="xs" alignItems="center">
-              <Button key="back" plain label="返回" onPress={() => update($, view, (value): View => leave(value))}>
-                <Box flexDirection="row" alignItems="center" paddingX="sm" paddingY="xs">{icon('back', '返回', '‹ ', true)}<Text dimColor>返回</Text></Box>
+              <Button key="back" plain label={words().back} onPress={() => update($, view, (value): View => leave(value))}>
+                <Box flexDirection="row" alignItems="center" paddingX="sm" paddingY="xs">{icon('back', words().back, '‹ ', true)}<Text dimColor>{words().back}</Text></Box>
               </Button>
               <Box flexGrow={1} />
               {row !== '' && (
-                <Button key="jump" plain label="在对话中查看" onPress={() => jump($, row)}>
-                  <Box paddingX="sm" paddingY="xs"><Text dimColor>在对话中查看</Text></Box>
+                <Button key="jump" plain label={words().jump} onPress={() => jump($, row)}>
+                  <Box paddingX="sm" paddingY="xs"><Text dimColor>{words().jump}</Text></Box>
                 </Button>
               )}
               <Button
                 key="resolve"
                 plain
-                label={shown.status === 'resolved' ? '取消归档' : '归档'}
+                label={shown.status === 'resolved' ? words().unarchive : words().archive}
                 onPress={async () => {
                   const at = await $.clock.now()
                   await save($, value => change(value, shown.id, one => move(one, one.status === 'resolved' ? 'done' : 'resolved', one.note, at)))
                   if (shown.status !== 'resolved') await update($, view, (value): View => leave(value))
                 }}
               >
-                <Box paddingX="sm" paddingY="xs"><Text dimColor>{shown.status === 'resolved' ? '取消归档' : '归档'}</Text></Box>
+                <Box paddingX="sm" paddingY="xs"><Text dimColor>{shown.status === 'resolved' ? words().unarchive : words().archive}</Text></Box>
               </Button>
             </Box>
           <Box flexDirection="column" gap="md" paddingX="sm">
@@ -782,11 +784,11 @@ export const register: Register = on => {
             </Box>
             {(shown.links ?? []).map(one => (
               <Box key={`link:${one.session}`} flexDirection="row" gap="xs" alignItems="center" flexWrap="wrap">
-                <Text dimColor>{`子会话${one.name === '' ? '' : `「${one.name}」`} · `}</Text>
+                <Text dimColor>{`${words().session(one.name)} · `}</Text>
                 <Text color={one.state === 'waiting' ? 'warning' : 'inactive'}>{stateOf(one)}</Text>
                 {one.session !== '' && one.session !== due?.session && (
-                  <Button key={`open:${shown.id}:${one.session}`} plain label="打开子会话" onPress={() => openSession($, one)}>
-                    <Box paddingX="xs"><Text dimColor>打开子会话</Text></Box>
+                  <Button key={`open:${shown.id}:${one.session}`} plain label={words().open} onPress={() => openSession($, one)}>
+                    <Box paddingX="xs"><Text dimColor>{words().open}</Text></Box>
                   </Button>
                 )}
               </Box>
@@ -795,7 +797,7 @@ export const register: Register = on => {
           {lines.map((entry, index) => entry.who === 'you' ? (
             <Box key={`line:${index}`} flexDirection="row" justifyContent="flex-end">
               <Box flexDirection="column" gap="xs" alignItems="flex-end" width={MESSAGE}>
-                <Text dimColor size="footnote">{`用户 · ${ago(entry.at, now)}`}</Text>
+                <Text dimColor size="footnote">{`${words().user} · ${ago(entry.at, now)}`}</Text>
                 <Box key={`bubble:${index}`} borderStyle="round" {...bubbleOf(e.surface)} paddingX="sm" paddingY="xs">
                   <Text maxLines={8}>{entry.note}</Text>
                 </Box>
@@ -810,13 +812,13 @@ export const register: Register = on => {
           {isAnswerDue && (
             <Box flexDirection="column" gap="xs" alignItems="flex-start">
               <Text dimColor size="footnote">Claude</Text>
-              <Text dimColor>{shown.status === 'queued' ? '当前任务完成后处理' : '正在处理…'}</Text>
+              <Text dimColor>{shown.status === 'queued' ? words().afterThis : words().underWay}</Text>
             </Box>
           )}
           {due && (
             <Box key="due" flexDirection="column" gap="xs" alignItems="flex-start">
-              <Text>{`${waitOf(due)}，需在该子会话中处理。`}</Text>
-              <Text dimColor size="footnote">此处的回复仅发送至主会话，子会话不会收到。</Text>
+              <Text>{words().answerThere(waitOf(due))}</Text>
+              <Text dimColor size="footnote">{words().replyStays}</Text>
             </Box>
           )}
           {actionsOf(shown)}
@@ -826,15 +828,15 @@ export const register: Register = on => {
             <Input
               key={`reply:${shown.id}:${sent}`}
               rows={3}
-              placeholder={shown.status === 'waiting' ? '回答 Claude…' : '补充或追问…'}
-              {...(isDesktop ? { onInput: (value: string) => type($, value) } : { submitLabel: '发送' })}
+              placeholder={shown.status === 'waiting' ? words().answerHint : words().addHint}
+              {...(isDesktop ? { onInput: (value: string) => type($, value) } : { submitLabel: words().send })}
               onSubmit={value => answer($, shown, value)}
             />
             {isDesktop && isTyped && (
               <Box key="send-at" position="absolute" right={0.8} bottom={0.3}>
-                <Button key="send" plain label="发送" onPress={() => answer($, shown, draft)}>
+                <Button key="send" plain label={words().send} onPress={() => answer($, shown, draft)}>
                   <Box width={3.6} height={1.4} justifyContent="center" alignItems="center" paddingX={0} paddingY={0} borderStyle="round" borderColor="#00000000" backgroundColor="claude">
-                    {icon('send', '发送', '↑')}
+                    {icon('send', words().send, '↑')}
                   </Box>
                 </Button>
               </Box>
@@ -849,7 +851,7 @@ export const register: Register = on => {
       <Box flexDirection="column" gap="md" paddingX="xs" paddingBottom="sm">
         <Box paddingX="sm">
           <Text dimColor>
-            {threads.length === 0 ? '问题的进度和结果将显示在此处' : waiting > 0 ? `${waiting} 个问题待处理` : '没有待处理的问题'}
+            {threads.length === 0 ? words().empty : waiting > 0 ? words().attention(waiting) : words().calm}
           </Text>
         </Box>
         {GROUPS.map(({ name, label, holds }) => {
@@ -861,12 +863,12 @@ export const register: Register = on => {
               <Button
                 key={`fold:${name}`}
                 plain
-                label={`${label}，${rows.length}`}
+                label={`${words().group[label]}${words().comma}${rows.length}`}
                 onPress={() => update($, view, (value): View => ({ ...value, folded: value.folded.includes(name) ? value.folded.filter(one => one !== name) : [...value.folded, name] }))}
               >
                 <Box flexDirection="row" gap="xs" paddingX="sm" paddingY="xs" alignItems="center">
-                  {icon(isFolded ? 'folded' : 'open', isFolded ? '已折叠' : '已展开', isFolded ? '▸' : '▾', true)}
-                  <Text weight="medium">{label}</Text>
+                  {icon(isFolded ? 'folded' : 'open', isFolded ? words().folded : words().unfolded, isFolded ? '▸' : '▾', true)}
+                  <Text weight="medium">{words().group[label]}</Text>
                   <Text dimColor>{String(rows.length)}</Text>
                 </Box>
               </Button>
@@ -879,7 +881,7 @@ export const register: Register = on => {
                 return (
                   <Box key={`item:${one.id}`} flexDirection="column">
                     {/* The desktop app fills a row under the pointer to the edge of this Box: the padding is what keeps the words off it. */}
-                    <Button key={`row:${one.id}`} plain label={`${isDesktop ? '' : `${MARK[look]} `}${one.title}，${word}，${note}`} onPress={() => update($, view, (value): View => ({ ...leave(value), open: one.id }))}>
+                    <Button key={`row:${one.id}`} plain label={`${isDesktop ? '' : `${MARK[look]} `}${[one.title, word, note].join(words().comma)}`} onPress={() => update($, view, (value): View => ({ ...leave(value), open: one.id }))}>
                       <Box flexDirection="row" gap="xs" alignItems="flex-start" paddingX="sm" paddingY="sm">
                         <Box flexShrink={0} height={1} alignItems="center">{icon(look, word, MARK[look])}</Box>
                         <Box flexDirection="column" flexGrow={1} flexShrink={1} minWidth={0}>
@@ -906,7 +908,7 @@ export const register: Register = on => {
           )
         })}
         {threads.length > 0 && waiting === 0 && openThreads(all).length === 0 && (
-          <Box flexDirection="row" paddingX="sm"><Button key="archive-session" label="归档会话" onPress={() => archiveSession($)} /></Box>
+          <Box flexDirection="row" paddingX="sm"><Button key="archive-session" label={words().archiveSession} onPress={() => archiveSession($)} /></Box>
         )}
       </Box>
     )

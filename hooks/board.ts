@@ -1,4 +1,6 @@
 import type { Board, Entry, Link, Sent, Status, Thread, Told } from '../types'
+import { REPLY, SAID, words as ui } from './words'
+import type { Words } from './words'
 
 export const EMPTY: Board = { last: 0, threads: [] }
 
@@ -134,7 +136,7 @@ export const capture = (board: Board, text: string, at: number): { board: Board;
   if (same) return { board, id: same.id }
   const last = board.last + 1
   const id = `t${last}`
-  const thread = say(move(create(id, titleOf(text), quote, '', at), 'queued', '等待 Claude 处理', at), text, at)
+  const thread = say(move(create(id, titleOf(text), quote, '', at), 'queued', ui().queued, at), text, at)
   return { board: { ...board, last, threads: trim([...board.threads, thread]) }, id }
 }
 
@@ -156,7 +158,6 @@ const words = (text: string): string => bare(text).split('[threads] ')[0] ?? ''
  * reminder with lines of its own around it, so what `bare` leaves out of any other row is the message here.
  */
 const inner = (text: string): string => unwake(text.replace(/<\/?system-reminder>/g, ''))
-const REPLY = /^关于「[^\n]*?」（(t\d+)）：/m
 
 /** Where `said` stands in `text` as a message of its own, on lines no other words share; -1 where it does not. */
 const placeOf = (text: string, said: string, isCut: boolean): number => {
@@ -207,14 +208,14 @@ export const spoken = (board: Board, typed: string, isWrapped = false): Set<stri
 }
 
 const start = (thread: Thread, at: number): Thread =>
-  thread.status === 'queued' ? move(thread, 'working', 'Claude 正在处理', at) : thread
+  thread.status === 'queued' ? move(thread, 'working', ui().working, at) : thread
 
 /** The messages reached Claude in the row `uuid`, which holds several where they queued up together. */
 export const deliver = (board: Board, text: string, uuid: string, at: number, isWrapped = false): Board => {
   const typed = isWrapped ? inner(text) : words(text)
   const said = readReply(typed) === undefined ? spoken(board, typed, isWrapped) : new Set<string>()
   const isSaid = (one: Entry, of: Thread): boolean =>
-    one.who === 'you' && one.uuid === '' && (one.isReply ? typed.includes(`（${of.id}）：${one.note}`) : said.has(of.id))
+    one.who === 'you' && one.uuid === '' && (one.isReply ? typed.includes(`（${of.id}）：${one.note}`) || typed.includes(` (${of.id}): ${one.note}`) : said.has(of.id))
   const isIn = (one: Thread): boolean => one.log.some(entry => isSaid(entry, one))
   if (!board.threads.some(isIn)) return board
   return {
@@ -224,18 +225,25 @@ export const deliver = (board: Board, text: string, uuid: string, at: number, is
   }
 }
 
-export const writeReply = (thread: Thread, text: string): string => `关于「${thread.title}」（${thread.id}）：${text}`
+export const writeReply = (thread: Thread, text: string): string => ui().reply(thread.title, thread.id, text)
 
 /** A message sent from the pane, taken apart again; undefined for any other. */
 export const readReply = (text: string): { id: string; text: string } | undefined => {
-  const [, id, said] = /^关于「[^\n]*?」（(t\d+)）：([\s\S]*)$/.exec(text) ?? []
-  return id === undefined || said === undefined ? undefined : { id, text: said }
+  const found = REPLY.exec(text)
+  const id = found?.[1] ?? found?.[2]
+  return found?.index !== 0 || id === undefined ? undefined : { id, text: text.slice(found[0].length) }
+}
+
+/** The thread a reply names that stands on any line of `text`. */
+const replied = (text: string): string | undefined => {
+  const found = REPLY.exec(text)
+  return found?.[1] ?? found?.[2]
 }
 
 /** The thread a turn that began on `text` is about: the last of its messages, or the one a reply from the pane names. */
 export const about = (board: Board, text: string, isWrapped = false): string => {
   const typed = isWrapped ? inner(text) : words(text)
-  const named = isWrapped ? REPLY.exec(typed)?.[1] : readReply(typed)?.id
+  const named = isWrapped ? replied(typed) : readReply(typed)?.id
   if (named !== undefined) return find(board, named)?.id ?? ''
   const said = spoken(board, typed, isWrapped)
   return board.threads.filter(one => (one.status === 'queued' || one.status === 'working') && said.has(one.id)).at(-1)?.id ?? ''
@@ -251,17 +259,10 @@ export const begin = (board: Board, text: string, at: number): Board => {
   return { ...board, threads: board.threads.map(one => (isIn(one) ? start(one, at) : one)) }
 }
 
-const ENDED = {
-  answer: '本轮已结束，Claude 未报告结果',
-  aborted: '本轮已中断，暂无结果',
-  refusal: '本轮未完成，暂无结果',
-  error: '本轮出错，暂无结果',
-} as const
-
-export const endTurn = (board: Board, reason: keyof typeof ENDED, at: number): Board =>
+export const endTurn = (board: Board, reason: keyof Words['ended'], at: number): Board =>
   !board.threads.some(one => one.status === 'working')
     ? board
-    : { ...board, threads: board.threads.map(one => (one.status === 'working' ? move(one, 'miss', ENDED[reason], at, 'system') : one)) }
+    : { ...board, threads: board.threads.map(one => (one.status === 'working' ? move(one, 'miss', ui().ended[reason], at, 'system') : one)) }
 
 /** The board as the session `id` holds it: one that another session kept makes this a side chat of that one. */
 export const settle = (board: Board, id: string): Board => {
@@ -284,7 +285,7 @@ export const outgoing = (board: Board): Sent[] =>
       status: isUnderWay ? 'background' : one.status,
       // The note of a queued thread is the person's own words, and stays so where Claude then sets a status alone.
       // Versions up to 1.4.6 opened such a note with 你, and a resumed session still holds them.
-      note: one.status === 'queued' ? '等待 Claude 处理' : /^(?:用户|你)：/.test(one.note) ? 'Claude 未说明结果' : one.note,
+      note: one.status === 'queued' ? ui().queued : SAID.test(one.note) ? ui().unsaid : one.note,
     }]
   })
 
@@ -317,7 +318,7 @@ export const absorb = (board: Board, sent: Sent[]): Board => {
   for (const news of [...sent].sort((a, b) => a.at - b.at)) {
     if (!next.threads.some(one => isFor(one, news))) continue
     next = change(next, news.id, one => ({
-      ...move(one, news.status, `Side chat：${news.note}`, news.at, news.status === 'background' ? undefined : 'claude'),
+      ...move(one, news.status, `${ui().from}${news.note}`, news.at, news.status === 'background' ? undefined : 'claude'),
       base: news.base, options: [],
     }))
   }
@@ -482,7 +483,7 @@ export const report = (board: Board, updates: Update[], at: number): { board: Bo
         const links = [...(one.links ?? []).filter(old => !theirs.some(each => each.session === old.session)), ...theirs].slice(-MOST_LINKS)
         const joined = [...(one.joined ?? []), ...(found.joined ?? []), found.id].slice(-MOST_JOINED)
         const said = { ...one, uuid: found.uuid || one.uuid, joined, log: [...one.log, ...found.log].slice(-MOST_LOG), ...(links.length > 0 && { links }) }
-        return move(said, status ?? 'working', clip(note ?? 'Claude 正在处理', 160), at, note === undefined ? undefined : 'claude')
+        return move(said, status ?? 'working', clip(note ?? ui().working, 160), at, note === undefined ? undefined : 'claude')
       })
       next = change(next, target.id, one => offer(one, options, recommended))
       lines.push(`${found.id} joined ${target.id}`)

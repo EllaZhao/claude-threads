@@ -4,39 +4,39 @@
 <rect x="0.5" y="0.5" width="459" height="523" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
 <text x="24" y="30" font-size="14" fill="#181818" font-weight="600" text-anchor="start">Threads</text>
 <path d="M0 46H460" stroke="#e3e3e3"/>
-<text x="24" y="74" font-size="13" fill="#737373" font-weight="400" text-anchor="start">2 个问题待处理</text>
+<text x="24" y="74" font-size="13" fill="#737373" font-weight="400" text-anchor="start">2 threads need attention</text>
 <svg x="24" y="97" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-<text x="46" y="110" font-size="13" fill="#181818" font-weight="600" text-anchor="start">待处理</text>
-<text x="93" y="110" font-size="13" fill="#737373" font-weight="400" text-anchor="start">2</text>
+<text x="46" y="110" font-size="13" fill="#181818" font-weight="600" text-anchor="start">Needs attention</text>
+<text x="156" y="110" font-size="13" fill="#737373" font-weight="400" text-anchor="start">2</text>
 <svg x="24" y="128" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
 <text x="48" y="141" font-size="13.5" fill="#181818" font-weight="500" text-anchor="start">Export format</text>
-<text x="436" y="141" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">3 分钟前</text>
-<text x="48" y="161" font-size="13" fill="#737373" xml:space="preserve"><tspan fill="#b7791f">待回答 · </tspan>Which format should the report use?</text>
+<text x="436" y="141" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">3 min ago</text>
+<text x="48" y="161" font-size="13" fill="#737373" xml:space="preserve"><tspan fill="#b7791f">Needs an answer · </tspan>Which format should the report use?</text>
 <rect x="48" y="174" width="45.84" height="28" rx="7" fill="#181818"/>
 <text x="70.92" y="193" font-size="13" fill="#ffffff" font-weight="500" text-anchor="middle">CSV</text>
 <rect x="101.84" y="174" width="53.12" height="28" rx="7" fill="#f2f2f2"/>
 <text x="128.4" y="193" font-size="13" fill="#181818" font-weight="500" text-anchor="middle">JSON</text>
 <svg x="24" y="216" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg>
 <text x="48" y="229" font-size="13.5" fill="#181818" font-weight="500" text-anchor="start">Login fix</text>
-<text x="436" y="229" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">12 分钟前</text>
-<text x="48" y="249" font-size="13" fill="#737373" xml:space="preserve"><tspan fill="#b7791f">待授权 · </tspan>子会话「fix-login」等待授权</text>
-<rect x="48" y="262" width="89" height="28" rx="7" fill="#f2f2f2"/>
-<text x="92.5" y="281" font-size="13" fill="#181818" font-weight="500" text-anchor="middle">打开子会话</text>
+<text x="436" y="229" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">12 min ago</text>
+<text x="48" y="249" font-size="13" fill="#737373" xml:space="preserve"><tspan fill="#b7791f">Needs approval · </tspan>Session “fix-login” is waiting for approval</text>
+<rect x="48" y="262" width="102" height="28" rx="7" fill="#f2f2f2"/>
+<text x="99" y="281" font-size="13" fill="#181818" font-weight="500" text-anchor="middle">Open session</text>
 <svg x="24" y="311" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-<text x="46" y="324" font-size="13" fill="#181818" font-weight="600" text-anchor="start">进行中</text>
-<text x="93" y="324" font-size="13" fill="#737373" font-weight="400" text-anchor="start">1</text>
+<text x="46" y="324" font-size="13" fill="#181818" font-weight="600" text-anchor="start">In progress</text>
+<text x="126" y="324" font-size="13" fill="#737373" font-weight="400" text-anchor="start">1</text>
 <svg x="24" y="342" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f7fe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
 <text x="48" y="355" font-size="13.5" fill="#181818" font-weight="500" text-anchor="start">Dependency upgrade</text>
-<text x="436" y="355" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">8 分钟前</text>
-<text x="48" y="375" font-size="13" fill="#737373" xml:space="preserve"><tspan fill="#2f7fe0">后台运行 · </tspan>Running the full test suite</text>
+<text x="436" y="355" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">8 min ago</text>
+<text x="48" y="375" font-size="13" fill="#737373" xml:space="preserve"><tspan fill="#2f7fe0">In background · </tspan>Running the full test suite</text>
 <svg x="24" y="399" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-<text x="46" y="412" font-size="13" fill="#181818" font-weight="600" text-anchor="start">已完成</text>
-<text x="93" y="412" font-size="13" fill="#737373" font-weight="400" text-anchor="start">1</text>
+<text x="46" y="412" font-size="13" fill="#181818" font-weight="600" text-anchor="start">Done</text>
+<text x="86" y="412" font-size="13" fill="#737373" font-weight="400" text-anchor="start">1</text>
 <svg x="24" y="430" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f9e55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>
 <text x="48" y="443" font-size="13.5" fill="#181818" font-weight="500" text-anchor="start">Homepage typo</text>
-<text x="436" y="443" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">18 分钟前</text>
+<text x="436" y="443" font-size="11.5" fill="#737373" font-weight="400" text-anchor="end">18 min ago</text>
 <text x="48" y="463" font-size="13" fill="#737373" xml:space="preserve">Fixed in the page header</text>
 <svg x="24" y="487" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-<text x="46" y="500" font-size="13" fill="#181818" font-weight="600" text-anchor="start">已归档</text>
-<text x="93" y="500" font-size="13" fill="#737373" font-weight="400" text-anchor="start">3</text>
+<text x="46" y="500" font-size="13" fill="#181818" font-weight="600" text-anchor="start">Archived</text>
+<text x="108" y="500" font-size="13" fill="#737373" font-weight="400" text-anchor="start">3</text>
 </svg>

@@ -6,7 +6,7 @@ A Claude Code mod that tracks every question in a conversation in a side pane, w
 
 <img src="docs/images/pane.en.svg" width="460" alt="Illustration of the Threads pane: two threads need attention, one is running in the background, one is done">
 
-*Illustration, not a screenshot. The interface is in Chinese only; see [Interface labels](#interface-labels).*
+*Illustration, not a screenshot. The interface is in Chinese unless [English is selected](#language).*
 
 ## Overview
 
@@ -49,9 +49,19 @@ Mods run in the terminal, the Code tab of the desktop app and the VS Code extens
 
 To use one conversation only for dispatching work to other sessions, see the [dispatch prompt](docs/dispatch-prompt.md).
 
+### Language
+
+The interface is in Chinese by default. To use English, run this in a shell and restart Claude Code, or set the option with `/plugin configure threads@claude-threads` in a terminal session:
+
+```bash
+echo '{"language":"English"}' | claude plugin configure threads@claude-threads --values-stdin
+```
+
+Titles and notes are written by Claude in the language of the conversation. Notes that the mod has already added to a thread keep their language.
+
 ### Interface labels
 
-The documents use the English names below.
+The English interface and the documents use the English names below.
 
 | Label | English name | Meaning | Group |
 | --- | --- | --- | --- |
@@ -77,7 +87,6 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 
 ## Limitations
 
-- The interface is in Chinese only.
 - Alerts appear only in the pane and the status bar. There is no system notification and no sound.
 - Statuses come from Claude and can be wrong or missing. Outside auto mode, the tool `mcp__threads__report` may need approval.
 - Only local sessions that Claude starts from the main conversation in the desktop app are linked. Cloud and SSH sessions are not.
@@ -91,6 +100,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 Covered by automated tests, but not confirmed in the running app:
 
 - Desktop app: appearance of the **Needs approval** row, the **Open session** button, list buttons, pane resizing and side chat results.
+- English interface: appearance of the longer labels in a narrow pane.
 - Started sessions: detection of a killed session, and that a session waiting for approval is not taken for one.
 - Mobile: message recording, cards in the conversation and jumping to a message.
 - Claude Projects: tasks passed on by the coordinator.

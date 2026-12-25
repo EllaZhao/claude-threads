@@ -34,13 +34,14 @@ Claude Code loads the mod into each session as one hooks module. There is no sep
 
 ## 3. Modules
 
-Dependencies run in one direction: `register.tsx` → `board.ts`, `icons.ts` → `types/index.d.ts`.
+Dependencies run in one direction: `register.tsx` → `board.ts`, `icons.ts` → `types/index.d.ts`. `register.tsx` and `board.ts` also use `words.ts`.
 
 | File | Responsibility |
 | --- | --- |
 | `hooks/register.tsx` | Hooks, storage, timer, report tool, instructions to Claude, rendering |
 | `hooks/board.ts` | State model: pure functions without engine calls |
 | `hooks/icons.ts` | Icon paths and colors |
+| `hooks/words.ts` | Interface text in Chinese and English; the option `language` in `plugin.json` selects one |
 | `types/index.d.ts` | Types of the stored state |
 | `tests/` | Tests of the model, and of hooks and rendering on a simulated engine |
 
@@ -56,7 +57,7 @@ Dependencies run in one direction: `register.tsx` → `board.ts`, `icons.ts` →
 2. The mod attaches instructions for Claude: the thread's id, other open threads and pending questions. They ask Claude to report a title that names the task with its first tool calls; it replaces the initial title.
 3. `session.append` matches the delivered message to its queued thread by text, because the engine provides no common id.
 
-Replies sent from the pane do not trigger the mod's own `prompt.submit` hook. They update the thread directly and carry no instructions.
+Replies sent from the pane do not trigger the mod's own `prompt.submit` hook. They update the thread directly and carry no instructions. They open with the title and id of the thread; the Chinese and the English form are both recognized, whichever language is selected.
 
 ### 4.2 Status model
 

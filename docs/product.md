@@ -88,7 +88,6 @@ The features can be combined. In a project session that runs on the local comput
 | Claude reports a wrong status or none | Missing reports are marked; how often this happens has not been measured |
 | Claude omits the line that links a started session | The session is listed, but its waiting state is not shown |
 | Instructions add at least 1,700 characters to each message | Whether they can be shortened without losing accuracy is open |
-| The interface is in Chinese only | The README translates the labels |
 | Behavior in the running app is only partly confirmed | See [Not yet verified](../README.md#not-yet-verified) |
 
 The mod collects no usage data, so the requirements are checked by tests and by hand. The reasons behind the design are in the [decisions](decisions.md).

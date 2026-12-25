@@ -9,6 +9,8 @@ const PANE = {
 const TOOL = 'mcp__threads__report'
 
 const toasts: string[] = []
+/** What stood in the status bar, oldest first. */
+const pinned: string[] = []
 /** The session the engine says it is, and the store every session shares. */
 let session = 'main'
 const shared = new Map<string, unknown>()
@@ -19,6 +21,7 @@ let refused = 0
 const engine = (on: On, isAgentRunning = false, open: () => object = () => ({ isPlaced: true }), rewrite?: string) => {
   const sent: { text: string; context: readonly string[] }[] = []
   toasts.length = 0
+  pinned.length = 0
   session = 'main'
   shared.clear()
   refused = 0
@@ -38,7 +41,10 @@ const engine = (on: On, isAgentRunning = false, open: () => object = () => ({ is
   on('command.register', () => ({ value: { command: 'threads' } }))
   on('tool.register', () => ({ value: { tool: TOOL } }))
   on('ui.open', () => ({ value: open() }) as never)
-  on('ui.status', () => ({ value: undefined }))
+  on('ui.status', (_, e) => {
+    pinned.push(JSON.stringify(e))
+    return { value: undefined }
+  })
   on('ui.toast', (_, e) => {
     toasts.push(JSON.stringify(e))
     return { value: undefined }
@@ -956,4 +962,48 @@ test('a project message that came while Claude works is found in the chat; one q
   const ran = JSON.stringify(await $.tool.call({ tool: TOOL, diagnostics: true } as never))
   expect(ran).toMatch(/t1[\\]*",[\\]*"working[\\]*",true,[\\]*"再加上单价/)
   expect(ran).toMatch(/看这段日志 <wake/)
+})
+
+const ENGLISH = { options: { language: 'English' } } as const
+
+test('in English no word of the pane is Chinese, on the list or on the page of a thread', ENGLISH, async ($, on) => {
+  const sent = engine(on)
+  app(on)
+  await $.session.start(START)
+  const ui = await $.ui.mount({ ...PANE, surface: 'mobile' })
+  const isEnglish = async (): Promise<void> => {
+    for (const type of ['Text', 'Button'] as const) expect((await ui.find({ type, text: /\p{Script=Han}/u }))?.text).toBeUndefined()
+  }
+  expect((await ui.find({ type: 'Text' }))?.text).toBe('The progress and results of questions appear here')
+  await $.prompt.submit({ text: 'Fix the login', wait: false, origin: { kind: 'composer' } } as never)
+  expect(await ui.find({ type: 'Text', text: /^Nothing needs attention$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Waiting for Claude$/ })).toBeDefined()
+  await isEnglish()
+  await $.turn.start({ text: 'Fix the login', turnId: 'u1' } as never)
+  await $.turn.complete(END as never)
+  expect(await ui.find({ type: 'Text', text: /^1 thread needs attention$/ })).toBeDefined()
+  expect((await ui.find({ type: 'Text', text: /^No result/ }))?.text).toBe('No result · ')
+  await isEnglish()
+
+  // A session started for it waits: said on the list and on its page.
+  const mark = markIn(sent.at(-1)?.context)
+  await $.tool.call({ tool: STARTER, initiation: 'user_asked', title: 'Fix', name: 'fix-login', prompt: `Fix it.\n\n${mark}` } as never)
+  await $.tool.call({ tool: TOOL, updates: [{ id: 't1', status: 'background', note: 'Handed on' }] } as never)
+  shared.set(`up:main:${mark.split('key=')[1]}:child`, { state: 'waiting', waitingFor: 'permission prompt', at: 5000 })
+  await sent.clock.advance(6000)
+  expect(await ui.find({ type: 'Text', text: /^Session “fix-login” is waiting for approval$/ })).toBeDefined()
+  await isEnglish()
+  await ui.press({ key: 'row:t1' })
+  expect(await ui.find({ type: 'Text', text: /^The turn ended, and Claude reported no result$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Session “fix-login” is waiting for approval\. Approve or answer in that session\.$/ })).toBeDefined()
+  await isEnglish()
+
+  // What the pane sends opens in English, and is known again as this thread's.
+  await ui.input({ key: 'reply:t1:0', text: 'login first' })
+  await sent.clock.settle()
+  expect(sent.at(-1)?.text).toBe('About “Fix the login” (t1): login first')
+  await isEnglish()
+  await ui.unmount()
+  expect(pinned.at(-1)).toMatch(/\/threads/)
+  expect(pinned.join('')).not.toMatch(/\p{Script=Han}/u)
 })

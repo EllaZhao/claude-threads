@@ -1,6 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
-import { EMPTY, about, begin, capture, change, deliver, endTurn, fade, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
+import { EMPTY, about, begin, capture, change, deliver, endTurn, fade, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readReply, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
+import { speak } from '../hooks/words'
 
 test('a message held back twice is one thread', () => {
   const first = capture(EMPTY, '修一下登录', 1)
@@ -299,4 +300,31 @@ test('a thread is called by the words, not by the paths of the files sent with t
   expect(titleOf('@"/a/b/示例目录/"')).toBe('示例目录')
   expect(titleOf('@"/a/page (1).html"\n\n<pasted_content id="0000">\n示例段落\n</pasted_content>')).toBe('示例段落')
   expect(titleOf('@reviewer 看一下，邮件 a@b.example')).toBe('@reviewer 看一下，邮件 a@b.example')
+})
+
+test('a reply is known by its opening in either language, whatever the language is now', () => {
+  const asked = capture(EMPTY, '修一下登录', 1).board
+  const thread = asked.threads[0]!
+  const chinese = writeReply(thread, '先修登录')
+  speak('English')
+  const english = writeReply(thread, 'login first')
+  expect(english).toBe('About “修一下登录” (t1): login first')
+  expect(readReply(chinese)).toEqual({ id: 't1', text: '先修登录' })
+  expect(about(asked, chinese)).toBe('t1')
+  speak('中文')
+  expect(readReply(english)).toEqual({ id: 't1', text: 'login first' })
+  expect(about(asked, english)).toBe('t1')
+  expect(about(asked, `A user message came in:\n${english}\n`, true)).toBe('t1')
+  expect(readReply(`See this:\n${english}`)).toBeUndefined()
+  // Its row is found in the transcript too.
+  const replied = change(asked, 't1', one => say(one, 'login first', 5, true))
+  expect(deliver(replied, english, 'row-9', 6).threads[0]?.uuid).toBe('row-9')
+})
+
+test('no words of the person cross from a side chat, in either language', () => {
+  const chat = settle(settle(change(capture(EMPTY, '修一下登录', 1).board, 't1', one => move(one, 'waiting', '哪一个？', 2)), 'main'), 'side')
+  for (const opening of ['用户：', '你：', 'User: ']) {
+    const told = outgoing(change(chat, 't1', one => move(one, 'done', `${opening}secret`, 9)))
+    expect(told[0]?.note).toBe('Claude 未说明结果')
+  }
 })
