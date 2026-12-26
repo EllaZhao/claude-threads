@@ -80,7 +80,7 @@ Buttons: View, Request result, Open session, Show in conversation, Archive, Unar
 
 - The mod makes no network request and starts no program.
 - The session transcript keeps thread titles, statuses, notes and the first 240 characters of each message.
-- `~/.claude/plugins/store/` holds what sessions share: ids, statuses, times and, for side chats, Claude's note. Typed text is never copied there, but Claude's note may repeat parts of it.
+- `~/.claude/plugins/store/` holds what sessions share: ids, statuses, times and, for side chats, Claude's note, which can be the question at the end of its reply. Typed text is never copied there, but Claude's note may repeat parts of it.
 - Each message carries at least 1,390 additional characters of instructions, more with other open threads. They count toward token usage.
 
 Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
