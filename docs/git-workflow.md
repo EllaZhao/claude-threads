@@ -8,6 +8,7 @@
 2. Work that runs in parallel gets a worktree in `.worktrees/<task>/` on branch `wt/<task>`, at most 5 at once and only for tasks that touch different files. One coordinating session creates, merges and removes them; a session working in one does not push or switch branches.
 3. After a merge, run the gate in the main checkout, then remove the worktree and delete the branch with `git branch -d`.
 4. Contributions from outside come as pull requests.
+5. Where the installed mod is a link to the checkout (decision 25), a change that takes more than one step is made in a worktree, so that unfinished code does not run in other sessions.
 
 ## 2. Before a commit
 
