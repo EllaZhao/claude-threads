@@ -1,6 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
-import { EMPTY, about, begin, capture, change, deliver, endTurn, fade, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readReply, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
+import { EMPTY, about, ask, begin, capture, change, deliver, endTurn, fade, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readReply, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
+import { closing } from '../hooks/question'
 import { speak } from '../hooks/words'
 
 test('a message held back twice is one thread', () => {
@@ -31,6 +32,47 @@ test('a turn that ends without a report leaves the thread asking', () => {
   expect(endTurn(board, 'answer', 3).threads[0]?.status).toBe('miss')
   const later = report(board, readUpdates([{ id: 't1', status: 'background', note: '还在跑' }]), 3).board
   expect(endTurn(later, 'answer', 4).threads[0]?.status).toBe('background')
+})
+
+test('a reply is read for the question it ends on', () => {
+  expect(closing('已发布，检查通过。\n\n要我现在更新示例页面吗？')).toBe('要我现在更新示例页面吗？')
+  expect(closing('做完了。**要[推送](https://example.com/a?b)到 `main` 吗？**\n')).toBe('做完了。要推送到 main 吗？')
+  expect(closing('All done.\n\n- Should I push it?')).toBe('Should I push it?')
+  // Of a line too long to keep, its last sentence.
+  expect(closing(`${'很长的说明，'.repeat(40)}到此为止。要继续吗？`)).toBe('要继续吗？')
+  for (const none of ['', '已修好。', '要推送吗？\n\n先不推送。', '> 要推送吗？', '界面上写着「要推送吗？」', '```\nis it?\n```']) expect(closing(none)).toBe('')
+  // The pane has a button for this one; another session, or anything else to decide, is a question.
+  for (const none of ['要归档这个会话吗？', '都做完了，要现在归档这个会话吗?', '这个会话的事都做完了，要归档吗？', 'Archive this session?', 'All done. Do you want me to archive this session now?']) expect(closing(none)).toBe('')
+  for (const some of ['子会话已经结束，要归档吗？', '要归档旧文档吗？', '归档这个会话前，要先推送吗？', 'Should I push it before I archive this session?']) expect(closing(some)).toBe(some)
+})
+
+test('a question that was reported nowhere makes the thread of the turn wait', () => {
+  const ASK = '已发布。\n\n要我更新示例页面吗？'
+  let board = deliver(capture(EMPTY, '发布', 1).board, '发布', 'row-1', 2)
+  const state = (value: typeof board) => value.threads.map(one => [one.id, one.status, one.note])
+  // Not reported at all, or as done before the question came.
+  expect(state(ask(board, 't1', ASK, 2, 5))).toEqual([['t1', 'waiting', '要我更新示例页面吗？']])
+  board = report(board, readUpdates([{ id: 't1', status: 'done', note: '已发布' }]), 3).board
+  const asked = ask(board, 't1', ASK, 2, 5)
+  expect(state(asked)).toEqual([['t1', 'waiting', '要我更新示例页面吗？']])
+  // The result stays in the conversation of the thread, before the question.
+  expect(talk(asked.threads[0]!).slice(-2).map(one => one.note)).toEqual(['已发布', '要我更新示例页面吗？'])
+  expect(ask(board, 't1', '已发布。', 2, 5)).toBe(board)
+
+  // Reported in this turn, on whichever thread: left as Claude set it.
+  const split = report(board, readUpdates([{ from: 't1', title: '示例页面', status: 'waiting', note: '示例要换吗？', options: ['换'] }]), 4).board
+  expect(ask(split, 't1', ASK, 2, 5)).toBe(split)
+  // From an earlier turn: the same question again changes nothing, another one is new.
+  const old = report(board, readUpdates([{ from: 't1', title: '示例页面', status: 'waiting', note: '示例页面还是旧的，更新示例页面吗？' }]), 4).board
+  expect(ask(old, 't1', ASK, 5, 6)).toBe(old)
+  expect(state(ask(old, 't1', '要删除临时文件吗？', 5, 6))[0]).toEqual(['t1', 'waiting', '要删除临时文件吗？'])
+
+  // A turn that no message of the person began: the thread that was reported on in it.
+  expect(state(ask(board, '', ASK, 2, 5))[0]?.[1]).toBe('waiting')
+  expect(ask(board, '', ASK, 4, 5)).toBe(board)
+  // One the person archived stays so.
+  const put = change(board, 't1', one => move(one, 'resolved', one.note, 4))
+  expect(ask(put, 't1', ASK, 2, 5)).toBe(put)
 })
 
 test('messages queued together all start, and the added note matches none', () => {

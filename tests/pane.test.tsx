@@ -144,6 +144,34 @@ test('a running agent keeps its thread working', async ($, on) => {
   await ui.unmount()
 })
 
+test('a question asked after the report still needs an answer', async ($, on) => {
+  const sent = engine(on)
+  await $.session.start(START)
+  const turn = async (text: string, turnId: string, answer: string, reason = 'answer') => {
+    await $.prompt.submit({ text, wait: false, origin: { kind: 'composer' } } as never)
+    await $.turn.start({ text, turnId } as never)
+    await sent.clock.advance(10)
+    const id = /This message is thread (t\d+)/.exec(sent.at(-1)?.context.at(-1) ?? '')?.[1]
+    await $.tool.call({ tool: TOOL, updates: [{ id, title: text, status: 'done', note: '已完成' }] } as never)
+    await sent.clock.advance(10)
+    await $.turn.complete({ ...END, turnId, answer, reason, isAborted: reason === 'aborted' } as never)
+  }
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  // What was cut off is not asked, and to archive there is a button.
+  await turn('发布', 'u1', '要我更新示例', 'aborted')
+  await turn('检查', 'u2', '都好了。\n\n要归档这个会话吗？')
+  expect(await ui.find({ key: 'archive-session' })).toBeDefined()
+  await turn('部署', 'u3', '已部署。\n\n要我更新示例页面吗？')
+  expect((await ui.find({ type: 'Text', text: /待处理$/ }))?.text).toBe('1 个问题待处理')
+  expect(await ui.find({ type: 'Text', text: /^要我更新示例页面吗？$/ })).toBeDefined()
+  expect(await ui.find({ key: 'archive-session' })).toBeUndefined()
+  expect(pinned.at(-1)).toMatch(/1 个问题待处理/)
+  // The next message brings Claude the question, so that an answer finds its thread.
+  await $.prompt.submit({ text: '更新', wait: false, origin: { kind: 'composer' } } as never)
+  expect(sent.at(-1)?.context.at(-1)).toMatch(/t3 “部署” asked: “要我更新示例页面吗？”/)
+  await ui.unmount()
+})
+
 test('open a thread, answer it, resolve it', async ($, on) => {
   const sent = engine(on)
   await $.session.start(START)

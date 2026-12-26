@@ -18,7 +18,7 @@ Claude Code 在每个会话中将 mod 作为一个 hook 模块加载，没有独
 | Side chat | 桌面应用中的会话分支，启动时复制**原会话**的问题列表 |
 | Mark | 用于关联子会话与问题的文本行：`[threads] parent=… key=…` |
 | Shared store | mod 在本机的 `$.store` 文件，供所有会话读取 |
-| 说明 | Claude 为问题报告的一句话 |
+| 说明 | Claude 为问题报告的一句话，或回复末尾未报告的提问 |
 
 ## 2. 约束
 
@@ -34,12 +34,13 @@ Claude Code 在每个会话中将 mod 作为一个 hook 模块加载，没有独
 
 ## 3. 模块
 
-依赖为单向：`register.tsx` → `board.ts`、`icons.ts` → `types/index.d.ts`。`register.tsx` 和 `board.ts` 还使用 `words.ts`。
+依赖为单向：`register.tsx` → `board.ts`、`icons.ts` → `types/index.d.ts`。`register.tsx` 和 `board.ts` 还使用 `words.ts`，`board.ts` 还使用 `question.ts`。
 
 | 文件 | 职责 |
 | --- | --- |
 | `hooks/register.tsx` | Hook、存储、timer、`report` 工具、给 Claude 的指令、界面渲染 |
 | `hooks/board.ts` | 状态模型：纯函数，不调用引擎 |
+| `hooks/question.ts` | 识别回复末尾的提问 |
 | `hooks/icons.ts` | 图标路径与颜色 |
 | `hooks/words.ts` | 中文和英文的界面文字，由 `plugin.json` 中的 `language` 选项选定 |
 | `types/index.d.ts` | 存储状态的类型定义 |
@@ -68,12 +69,14 @@ Claude Code 在每个会话中将 mod 作为一个 hook 模块加载，没有独
 | `queued` | 排队中 | 进行中 | 新消息或面板回复 |
 | `working` | 进行中 | 进行中 | 消息送达，或 Claude 报告 |
 | `background` | 后台运行 | 进行中 | Claude 报告 |
-| `waiting` | 待回答 | 待处理 | Claude 报告 |
+| `waiting` | 待回答 | 待处理 | Claude 报告，或回复末尾有未报告的提问 |
 | `miss` | 无结果 | 待处理 | 一轮结束、中断或出错，且未报告 |
 | `done` | 已完成 | 已完成 | Claude 报告，或取消归档 |
 | `resolved` | 已归档 | 已归档 | 仅限用户 |
 
 图中为常规路径。报告可从任意状态设置 `working`、`background`、`waiting` 或 `done`，从面板回复会使任意问题回到 `queued`，用户可在任意状态下归档。
+
+一轮正常结束且回复末尾有未报告的提问时，该轮对应的问题设为 `waiting`，已报告为 `done` 的也不例外（决策 24）。
 
 一轮正常结束且 subagent 仍在运行时，问题保持 `working`。Side chat 的结果也可更新状态（见 4.5 节）。
 

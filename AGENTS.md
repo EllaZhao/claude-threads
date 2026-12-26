@@ -10,7 +10,7 @@ Change one of these only with the maintainer's agreement, recorded in [decisions
 2. **Typed words stay in their own session.** What the user types is kept only in that session's transcript. A side chat shares Claude's note and never the user's words. A started session shares its engine state and no conversation text.
 3. **Leave tool calls of others alone.** Hooks on `start_session`, `SendMessage` and the older `send_message` watch and pass the call on unchanged (decision 6).
 4. **Never block the user.** An error in the mod's own bookkeeping must not stop a prompt, a turn or a tool call.
-5. **Do not guess.** The mod does not decide that a question is answered or a task finished. Claude reports it, or the user archives it (decision 1).
+5. **Do not guess.** The mod does not decide that a question is answered or a task finished. Claude reports it, or the user archives it (decision 1). The one thing read from a reply is an unreported question at its end (decision 24).
 6. **No real data in the repository.** Tests, examples and figures use invented names, ids, paths and conversations. No credentials in any file, commit or issue.
 7. **The maintainer reviews before anything is pushed or made public.**
 

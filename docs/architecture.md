@@ -18,7 +18,7 @@ Claude Code loads the mod into each session as one hooks module. There is no sep
 | Side chat | A branch of a session in the desktop app; it starts with a copy of the threads of the **original session** |
 | Mark | The line `[threads] parent=… key=…` that links a started session to its thread |
 | Shared store | The `$.store` file of the mod on the local computer, read by every session |
-| Note | The one sentence that Claude reports for a thread |
+| Note | The one sentence that Claude reports for a thread, or the unreported question at the end of its reply |
 
 ## 2. Constraints
 
@@ -34,12 +34,13 @@ Claude Code loads the mod into each session as one hooks module. There is no sep
 
 ## 3. Modules
 
-Dependencies run in one direction: `register.tsx` → `board.ts`, `icons.ts` → `types/index.d.ts`. `register.tsx` and `board.ts` also use `words.ts`.
+Dependencies run in one direction: `register.tsx` → `board.ts`, `icons.ts` → `types/index.d.ts`. `register.tsx` and `board.ts` also use `words.ts`, and `board.ts` uses `question.ts`.
 
 | File | Responsibility |
 | --- | --- |
 | `hooks/register.tsx` | Hooks, storage, timer, report tool, instructions to Claude, rendering |
 | `hooks/board.ts` | State model: pure functions without engine calls |
+| `hooks/question.ts` | Recognition of a question at the end of a reply |
 | `hooks/icons.ts` | Icon paths and colors |
 | `hooks/words.ts` | Interface text in Chinese and English; the option `language` in `plugin.json` selects one |
 | `types/index.d.ts` | Types of the stored state |
@@ -68,12 +69,14 @@ Replies sent from the pane do not trigger the mod's own `prompt.submit` hook. Th
 | `queued` | Queued | In progress | New message or reply from the pane |
 | `working` | In progress | In progress | Delivery of the message, or a report |
 | `background` | In background | In progress | Report |
-| `waiting` | Needs an answer | Needs attention | Report |
+| `waiting` | Needs an answer | Needs attention | Report, or an unreported question at the end of a reply |
 | `miss` | No result | Needs attention | End, interruption or failure of a turn without a report |
 | `done` | Done | Done | Report, or unarchiving |
 | `resolved` | Archived | Archived | User only |
 
 The [README](../README.md#interface-labels) lists the labels as the pane shows them. The figure shows the usual path. From any status, a report can set `working`, `background`, `waiting` or `done`, a reply from the pane returns any thread to `queued`, and the user can archive a thread in any status.
+
+When a turn ends normally with a question that was not reported, the thread of that turn is set to `waiting`, even if it was reported as `done` (decision 24).
 
 Threads stay `working` when a turn ends normally while a subagent is still running. Results from a side chat can also set a status (section 4.5).
 

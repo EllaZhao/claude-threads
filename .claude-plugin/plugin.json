@@ -1,6 +1,6 @@
 {
   "name": "threads",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Tracks every question asked in one conversation in a side pane, and follows the sessions started for them.",
   "author": { "name": "EllaZhao", "url": "https://github.com/EllaZhao" },
   "repository": "https://github.com/EllaZhao/claude-threads",

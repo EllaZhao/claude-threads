@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, PromptSubmitInput, Register, ToolCallResult } from 'claude-code'
 
 import type { Board, Diag, Link, Status, Thread, View } from '../types'
-import { EMPTY, about, absorb, begin, capture, change, clip, cut, deliver, drop, endTurn, fade, find, gather, hear, held, isLeave, kept, keyFor, link, linkOf, move, openThreads, outgoing, readMark, readSent, readTold, readUpdates, report, reportedIn, say, settle, talk, threadOfKey, typedText, writeMark, writeReply } from './board'
+import { EMPTY, about, absorb, ask, begin, capture, change, clip, cut, deliver, drop, endTurn, fade, find, gather, hear, held, isLeave, kept, keyFor, link, linkOf, move, openThreads, outgoing, readMark, readSent, readTold, readUpdates, report, reportedIn, say, settle, talk, threadOfKey, typedText, writeMark, writeReply } from './board'
 import { iconOf } from './icons'
 import type { IconName } from './icons'
 import { speak, words } from './words'
@@ -210,6 +210,8 @@ const tell = ($: EngineInterface): Promise<void> => {
  * One that still waits in the queue is of a later turn.
  */
 let turnThread = ''
+/** When the running turn began; unknown where the module was loaded in the middle of it. */
+let turnAt: number | undefined
 const threadOfTurn = (value: Board): Thread | undefined => {
   const own = find(value, turnThread)
   const isOpen = own !== undefined && openThreads(value).includes(own)
@@ -558,6 +560,11 @@ export const register: Register = (on, options) => {
   }
 
   on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      await quietly($, 'turn at', async () => {
+        turnAt = await $.clock.now()
+      })
+    }
     if (e.agentId === undefined && e.text !== '') {
       await quietly($, 'turn', async () => {
         const now = await read($, board)
@@ -572,7 +579,16 @@ export const register: Register = (on, options) => {
 
   on('turn.complete', async ($, e, next) => {
     if (e.agentId === undefined) {
+      const of = turnThread
+      const since = turnAt
       turnThread = ''
+      turnAt = undefined
+      await quietly($, 'asked', async () => {
+        if (e.reason !== 'answer' || since === undefined) return
+        const at = await $.clock.now()
+        const now = await read($, board)
+        if (ask(now, of, e.answer, since, at) !== now) await save($, value => ask(value, of, e.answer, since, at))
+      })
       await quietly($, 'end', async () => {
         if (!(await read($, board)).threads.some(one => one.status === 'working')) return
         const isBusy = (await $.agent.list()).some(one => one.taskStatus === 'running')

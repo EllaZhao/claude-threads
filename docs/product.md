@@ -48,7 +48,7 @@ The labels are given by their English names; the README lists the [labels in the
 
 | Condition | Label | Handled in |
 | --- | --- | --- |
-| Claude requests a decision | Needs an answer | The pane or the main prompt box |
+| Claude requests a decision, or ends its reply with a question it did not report | Needs an answer | The pane or the main prompt box |
 | A turn ended, was interrupted or failed without a report | No result | The pane |
 | A started session requires approval or an answer | Needs approval, Needs an answer | The started session |
 
@@ -85,7 +85,7 @@ The features can be combined. In a project session that runs on the local comput
 
 | Risk | Current handling |
 | --- | --- |
-| Claude reports a wrong status or none | Missing reports are marked; how often this happens has not been measured |
+| Claude reports a wrong status or none | Missing reports are marked, and an unreported question at the end of a reply is recognized; how often a status is wrong has not been measured |
 | Claude omits the line that links a started session | The session is listed, but its waiting state is not shown |
 | Instructions add at least 1,390 characters to each message | Whether they can be shortened further without losing accuracy is open |
 | Behavior in the running app is only partly confirmed | See [Not yet verified](../README.md#not-yet-verified) |

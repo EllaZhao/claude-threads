@@ -125,7 +125,7 @@ for (const path of figures) {
 }
 
 // 5. Module boundaries (docs/architecture.md, section 3).
-const IMPORTS = { 'hooks/words.ts': ['type ../types'], 'hooks/board.ts': ['type ../types', './words', 'type ./words'], 'hooks/icons.ts': ['type ../types'], 'hooks/register.tsx': ['claude-code', 'type claude-code', 'type ../types', './board', './icons', 'type ./icons', './words', 'type ./words'] }
+const IMPORTS = { 'hooks/words.ts': ['type ../types'], 'hooks/question.ts': [], 'hooks/board.ts': ['type ../types', './question', './words', 'type ./words'], 'hooks/icons.ts': ['type ../types'], 'hooks/register.tsx': ['claude-code', 'type claude-code', 'type ../types', './board', './icons', 'type ./icons', './words', 'type ./words'] }
 for (const path of files.filter(one => /^hooks\/.*\.tsx?$/.test(one))) {
   const code = read(path)
   for (const [, isType, from] of code.matchAll(/^\s*(?:import|export) (type )?(?:[^;'"]*?from )?['"]([^'"]+)['"]/gm)) {
