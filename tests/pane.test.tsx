@@ -185,7 +185,8 @@ test('open a thread, answer it, resolve it', async ($, on) => {
   await ui.press({ key: 'resolve' })
   expect(await ui.find({ key: 'row:t1' })).toBeUndefined()
   await ui.press({ key: 'archive-session' })
-  expect(sent.at(-1)?.text).toBe('归档这个会话')
+  // Claude is to check the code first, and the press gives no leave to push or delete.
+  expect(sent.at(-1)?.text).toMatch(/^归档这个会话。归档前先核对：.*提交并推送.*工作树和分支.*否则先不归档.*不要自行推送或删除。$/)
   await ui.press({ key: 'fold:Resolved' })
   expect(await ui.find({ key: 'row:t1' })).toBeDefined()
   await ui.unmount()

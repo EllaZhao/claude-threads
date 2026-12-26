@@ -48,6 +48,7 @@ export type Words = {
   underWay: string
   /** Sent to Claude in the user's name. */
   askText: string
+  /** Asks for a check of the code first: the mod cannot make it, and the app archives over uncommitted work. Gives no leave to push or delete (decision 23). */
   archiveText: string
   reply: (title: string, id: string, text: string) => string
   command: string
@@ -104,7 +105,7 @@ const ZH: Words = {
   afterThis: '当前任务完成后处理',
   underWay: '正在处理…',
   askText: '目前进展如何？结果是什么？',
-  archiveText: '归档这个会话',
+  archiveText: '归档这个会话。归档前先核对：本会话的改动已全部提交并推送，创建的工作树和分支已清理。全部满足或没有改动文件时才归档；否则先不归档，列出未完成的项并等待确认，不要自行推送或删除。',
   reply: (title, id, text) => `关于「${title}」（${id}）：${text}`,
   command: '打开问题进度面板',
   opened: '已打开 Threads 面板。',
@@ -164,7 +165,7 @@ const EN: Words = {
   afterThis: 'Starts after the current task',
   underWay: 'Working on it…',
   askText: 'What is the status, and what is the result?',
-  archiveText: 'Archive this session',
+  archiveText: 'Archive this session. Check first that every change made in it is committed and pushed, and that the worktrees and branches it created are cleaned up. Archive only if all of that holds or no files were changed. Otherwise do not archive: list what is left and wait for confirmation, without pushing or deleting anything.',
   reply: (title, id, text) => `About “${title}” (${id}): ${text}`,
   command: 'Open the pane that tracks each question',
   opened: 'The Threads pane is open.',

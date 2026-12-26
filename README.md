@@ -99,7 +99,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 
 Covered by automated tests, but not confirmed in the running app:
 
-- Desktop app: the **Request result** button and the **View** button in the conversation.
+- Desktop app: the **Request result** button and the **View** button in the conversation; whether Claude checks for unpushed work and leftover worktrees after **Archive session**.
 - Mobile: message recording, cards in the conversation and jumping to a message.
 - Claude Projects: tasks passed on by the coordinator.
 

@@ -126,7 +126,7 @@ In a project session on the local computer, the mod removes the wrapper that Pro
 | `command.run` on `/threads` | Open the pane |
 | `ui.render` | Draw the pane and the report card |
 
-**Open session** calls the app's `open_session_in` tool (decision 17). Options, replies, **Request result** and **Archive session** submit a message in the user's name, and only after a click or Enter. Thread titles are passed to Claude as labels, not as instructions.
+**Open session** calls the app's `open_session_in` tool (decision 17). Options, replies, **Request result** and **Archive session** submit a message in the user's name, and only after a click or Enter. **Archive session** asks Claude to check first that the session's changes are committed and pushed and its worktrees and branches cleaned up, and otherwise to list what is left (decision 23). Thread titles are passed to Claude as labels, not as instructions.
 
 ## 7. Verification
 

@@ -97,7 +97,7 @@ echo '{"language":"English"}' | claude plugin configure threads@claude-threads -
 
 以下内容已有自动化测试，但未在实际应用中确认：
 
-- 桌面应用：「询问结果」按钮和对话中的「查看」按钮。
+- 桌面应用：「询问结果」按钮和对话中的「查看」按钮；选择「归档会话」后，Claude 是否核对未推送的改动和遗留的工作树。
 - 移动端：消息记录、对话中的卡片和消息跳转。
 - Claude Projects：coordinator 转交的任务。
 

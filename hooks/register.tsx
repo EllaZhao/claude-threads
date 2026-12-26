@@ -354,7 +354,7 @@ const type = async ($: EngineInterface, value: string): Promise<void> => {
   if (had !== (value.trim() !== '')) await update($, view, (now): View => ({ ...now, isTyped: !had }))
 }
 
-/** Asks Claude to archive this session, in the person's name: the app keeps its own check. */
+/** Asks Claude, in the person's name, to check that no work is left behind and then to archive this session. The app may still ask for approval. */
 const archiveSession = async ($: EngineInterface): Promise<void> => {
   const { drop: refused } = await $.prompt.submit({ text: words().archiveText, asUser: true, consent: 'Archive this session, pressed in the Threads pane' })
   if (refused !== undefined) $.ui.toast(words().notSent(refused))
