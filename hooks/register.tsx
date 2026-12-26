@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, PromptSubmitInput, Register, ToolCallResult } from 'claude-code'
 
 import type { Board, Diag, Link, Status, Thread, View } from '../types'
-import { EMPTY, about, absorb, ask, begin, capture, change, clip, cut, deliver, drop, endTurn, fade, find, gather, hear, held, isLeave, kept, keyFor, link, linkOf, move, openThreads, outgoing, readMark, readSent, readTold, readUpdates, report, reportedIn, say, settle, talk, threadOfKey, typedText, writeMark, writeReply } from './board'
+import { EMPTY, about, absorb, answered, ask, begin, capture, change, clip, cut, deliver, drop, endTurn, fade, find, gather, hear, held, isLeave, kept, keyFor, link, linkOf, move, openThreads, outgoing, readMark, readSent, readTold, readUpdates, report, reportedIn, say, settle, talk, threadOfKey, typedText, writeMark, writeReply } from './board'
 import { iconOf } from './icons'
 import type { IconName } from './icons'
 import { speak, words } from './words'
@@ -672,6 +672,12 @@ export const register: Register = (on, options) => {
           if (mark !== '') lines.push(`A session started for ${one.id} ends its prompt with: ${mark}`)
         }
         if (updates.some(one => one.status === 'waiting')) lines.push('If your answer leaves anything else the person has to decide, add a waiting thread for each with "from".')
+        // Claude reports just before it writes its reply, so this is where it can be kept from asking twice.
+        const given = answered(value).map(one => one.id)
+        if (given.length > 0) lines.push(`Answered in the pane, and handed to you after this turn: ${given.join(', ')}. Do not ask for these again.`)
+        const since = turnAt
+        const asked = since === undefined ? [] : threads.filter(one => one.status === 'waiting' && one.at < since).map(one => one.id)
+        if (asked.length > 0) lines.push(`Asked before and still waiting in the pane: ${asked.join(', ')}. Do not end your reply on these again; if it has to, first set each to "waiting" once more.`)
         const left = threads.filter(one => one.status === 'working').map(one => one.id)
         if (left.length > 0) lines.push(`Still working: ${left.join(', ')}. Set each before the turn ends.`)
         // A task a project handed on makes no thread of its own, so the first may be one Claude added.

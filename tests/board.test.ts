@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { EMPTY, about, ask, begin, capture, change, deliver, endTurn, fade, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readReply, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
+import { EMPTY, about, answered, ask, begin, capture, change, deliver, endTurn, fade, find, gather, hear, held, isLeave, kept, link, linkOf, outgoing, readMark, readReply, readTold, readUpdates, move, report, reportedIn, say, settle, talk, threadOfKey, titleOf, typedText, writeMark, writeReply } from '../hooks/board'
 import { closing } from '../hooks/question'
 import { speak } from '../hooks/words'
 
@@ -73,6 +73,36 @@ test('a question that was reported nowhere makes the thread of the turn wait', (
   // One the person archived stays so.
   const put = change(board, 't1', one => move(one, 'resolved', one.note, 4))
   expect(ask(put, 't1', ASK, 2, 5)).toBe(put)
+})
+
+test('a question asked again before Claude got the answer from the pane makes no thread wait', () => {
+  const ASK = '导出已修好。\n\n表头和编码还没定。\n\n一起处理掉可以吗？'
+  let board = ['修导出', '看表头', '看编码'].reduce((all, text, index) => deliver(capture(all, text, 1).board, text, `row-${index}`, 1), EMPTY)
+  board = report(board, readUpdates([
+    { id: 't1', status: 'background', note: '复核中' },
+    { id: 't2', status: 'waiting', note: '表头要加粗吗？' },
+    { id: 't3', status: 'waiting', note: '换成 UTF-8 吗？' },
+  ]), 2).board
+  const reply = (all: typeof board, id: string, text: string, at: number) => change(all, id, one => say(move(one, 'queued', text, at), text, at, true))
+  const finish = (all: typeof board) => report(all, readUpdates([{ id: 't1', status: 'done', note: '已修好' }]), 6).board
+  expect(answered(board)).toEqual([])
+
+  const both = finish(reply(reply(board, 't2', '加粗', 4), 't3', '换', 5))
+  expect(answered(both).map(one => one.id)).toEqual(['t2', 't3'])
+  expect(ask(both, '', ASK, 3, 7)).toBe(both)
+  // Not answered yet, and asked again: Claude is told to set them to wait once more, which keeps what they ask.
+  const again = report(finish(board), readUpdates([{ id: 't2', status: 'waiting' }, { id: 't3', status: 'waiting' }]), 6).board
+  expect(ask(again, '', ASK, 3, 7)).toBe(again)
+  expect(again.threads[1]?.note).toBe('表头要加粗吗？')
+
+  // Once Claude has them, a question is a new one.
+  const got = report(both, readUpdates([{ id: 't2', status: 'done', note: '已加粗' }, { id: 't3', status: 'done', note: '已换' }]), 9).board
+  expect(answered(got)).toEqual([])
+  expect(ask(got, 't3', '已换。\n\n要删除旧文件吗？', 8, 10).threads[2]?.status).toBe('waiting')
+
+  // A word on a thread that asked nothing is no answer.
+  const more = reply(finish(board), 't1', '再看一遍', 8)
+  expect(answered(more)).toEqual([])
 })
 
 test('messages queued together all start, and the added note matches none', () => {

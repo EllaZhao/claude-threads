@@ -88,7 +88,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 ## Limitations
 
 - Alerts appear only in the pane and the status bar. There is no system notification and no sound.
-- Statuses come from Claude and can be wrong or missing. A question that Claude did not report is recognized only in the last line of a reply. Outside auto mode, the tool `mcp__threads__report` may need approval; to allow it without asking, add `"mcp__threads__report"` to `permissions.allow` in `~/.claude/settings.json`.
+- Statuses come from Claude and can be wrong or missing. A question that Claude did not report is recognized only in the last line of a reply, and not while an answer given in the pane still waits to be delivered. Outside auto mode, the tool `mcp__threads__report` may need approval; to allow it without asking, add `"mcp__threads__report"` to `permissions.allow` in `~/.claude/settings.json`.
 - Only local sessions that Claude starts from the main conversation in the desktop app are linked. Cloud and SSH sessions are not.
 - A started session that is killed while it works or waits is shown as out of reach only after about 3 minutes. One that runs version 1.4.7 or earlier of the mod keeps its last state.
 - Side chats synchronize one way, to the original conversation, and only for threads labelled **Needs an answer** or **No result** when the side chat was opened.
@@ -99,7 +99,7 @@ Details: [data and privacy](docs/architecture.md#5-data-and-privacy).
 
 Covered by automated tests, but not confirmed in the running app:
 
-- Desktop app: the alert for an unreported question at the end of a reply; the **Request result** button and the **View** button in the conversation; whether Claude checks for unpushed work and leftover worktrees after **Archive session**.
+- Desktop app: the status bar alert for an unreported question at the end of a reply; whether Claude refrains from asking again what was asked or answered in the pane; the **Request result** button and the **View** button in the conversation; whether Claude checks for unpushed work and leftover worktrees after **Archive session**.
 - Mobile: message recording, cards in the conversation and jumping to a message.
 - Claude Projects: tasks passed on by the coordinator.
 

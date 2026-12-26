@@ -18,7 +18,7 @@ const shared = new Map<string, unknown>()
 let refused = 0
 
 /** Stands for the engine: `sent` holds each prompt that went through, with its context. */
-const engine = (on: On, isAgentRunning = false, open: () => object = () => ({ isPlaced: true }), rewrite?: string) => {
+const engine = (on: On, isAgentRunning = false, open: () => object = () => ({ isPlaced: true }), rewrite?: string, isFree?: Promise<void>) => {
   const sent: { text: string; context: readonly string[] }[] = []
   toasts.length = 0
   pinned.length = 0
@@ -56,7 +56,9 @@ const engine = (on: On, isAgentRunning = false, open: () => object = () => ({ is
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('turn.start', (_, e) => ({ turnId: e.turnId }))
   on('turn.complete', (_, e) => ({ text: e.answer }) as never)
-  on('prompt.submit', (_, e) => {
+  on('prompt.submit', async (_, e) => {
+    // What the pane sends waits for the running turn to end.
+    if (isFree && e.text.startsWith('关于')) await isFree
     sent.push({ text: e.text, context: e.context ?? [] })
     return { text: rewrite ?? e.text, context: e.context, origin: e.origin }
   })
@@ -169,6 +171,42 @@ test('a question asked after the report still needs an answer', async ($, on) =>
   // The next message brings Claude the question, so that an answer finds its thread.
   await $.prompt.submit({ text: '更新', wait: false, origin: { kind: 'composer' } } as never)
   expect(sent.at(-1)?.context.at(-1)).toMatch(/t3 “部署” asked: “要我更新示例页面吗？”/)
+  await ui.unmount()
+})
+
+test('a question answered from the pane while Claude works is not asked again', async ($, on) => {
+  let free = () => {}
+  const isFree = new Promise<void>(done => { free = done })
+  const sent = engine(on, false, undefined, undefined, isFree)
+  await $.session.start(START)
+  const report = async (updates: object[]): Promise<string> => JSON.stringify(await $.tool.call({ tool: TOOL, updates } as never))
+  for (const text of ['修导出', '看表头', '看编码']) await $.prompt.submit({ text, wait: false, origin: { kind: 'composer' } } as never)
+  await $.turn.start({ text: '修导出\n看表头\n看编码', turnId: 'u1' } as never)
+  await sent.clock.advance(10)
+  expect(await report([
+    { id: 't1', title: '修导出', status: 'background', note: '复核中' },
+    { id: 't2', title: '看表头', status: 'waiting', note: '表头要加粗吗？', options: ['加粗'] },
+    { id: 't3', title: '看编码', status: 'waiting', note: '换成 UTF-8 吗？' },
+  ])).not.toMatch(/Asked before|Answered in the pane/)
+  await $.turn.complete(END as never)
+
+  // The check comes back in a turn no message of the person began.
+  await sent.clock.advance(10)
+  await $.turn.start({ text: '<task-notification>', turnId: 'u2' } as never)
+  await sent.clock.advance(10)
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  await ui.press({ key: 'option:t2:0' })
+  await sent.clock.advance(10)
+  const told = await report([{ id: 't1', status: 'done', note: '已修好' }])
+  expect(told).toMatch(/Answered in the pane, and handed to you after this turn: t2\. Do not ask/)
+  expect(told).toMatch(/Asked before and still waiting in the pane: t3\. Do not/)
+  await $.turn.complete({ ...END, turnId: 'u2', answer: '已修好。\n\n一起处理掉可以吗？' } as never)
+  expect(await ui.find({ type: 'Text', text: /^一起处理掉可以吗？$/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /^1 个问题待处理$/ })).toBeDefined()
+
+  free()
+  await sent.clock.settle()
+  expect(await report([{ id: 't2', status: 'done', note: '已加粗' }])).not.toMatch(/Answered in the pane/)
   await ui.unmount()
 })
 

@@ -76,13 +76,15 @@ Replies sent from the pane do not trigger the mod's own `prompt.submit` hook. Th
 
 The [README](../README.md#interface-labels) lists the labels as the pane shows them. The figure shows the usual path. From any status, a report can set `working`, `background`, `waiting` or `done`, a reply from the pane returns any thread to `queued`, and the user can archive a thread in any status.
 
-When a turn ends normally with a question that was not reported, the thread of that turn is set to `waiting`, even if it was reported as `done` (decision 24).
+When a turn ends normally with a question that was not reported, the thread of that turn is set to `waiting`, even if it was reported as `done` (decision 24). This does not apply while an answer given in the pane still waits to be delivered (decision 26).
 
 Threads stay `working` when a turn ends normally while a subagent is still running. Results from a side chat can also set a status (section 4.5).
 
 ### 4.3 Report tool
 
 Claude calls `mcp__threads__report` to change a thread (`id`), join it to another (`into`) or add one (`from` names the thread it was split from). An entry contains a title, a status, a note and up to four options, one of them recommended. Invalid values are ignored, including the status `resolved`.
+
+The result of the call names the threads whose questions were answered in the pane but not yet delivered, and those that were waiting before the turn, and tells Claude not to ask for them again, or else to report the waiting ones once more (decision 26).
 
 ### 4.4 Started sessions
 

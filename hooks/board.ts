@@ -265,14 +265,19 @@ export const endTurn = (board: Board, reason: keyof Words['ended'], at: number):
     ? board
     : { ...board, threads: board.threads.map(one => (one.status === 'working' ? move(one, 'miss', ui().ended[reason], at, 'system') : one)) }
 
+/** The threads whose question was answered from the pane while Claude worked: it gets each answer in a turn of its own, later. */
+export const answered = (board: Board): Thread[] =>
+  board.threads.filter(one => one.status === 'queued' && one.log.at(-1)?.isReply === true && one.log.findLast(entry => entry.who !== 'you')?.status === 'waiting')
+
 /**
  * A turn's reply ended on a question that Claude reported nowhere: the thread `id` the turn was
  * about waits for its answer, or where it was about none, the one reported on last. Nothing is
- * done where a thread was set to wait since the turn began, or one waits with the same question.
+ * done where a thread was set to wait since the turn began, or one waits with the same question,
+ * nor while Claude has yet to get an answer: it may have asked for that one again, in any words.
  */
 export const ask = (board: Board, id: string, reply: string, since: number, at: number): Board => {
   const question = closing(reply)
-  if (question === '') return board
+  if (question === '' || answered(board).length > 0) return board
   if (board.threads.some(one => one.status === 'waiting' && (one.at >= since || isSame(question, one.note)))) return board
   const own = find(board, id) ?? board.threads.filter(one => one.at >= since && one.log.at(-1)?.who === 'claude').sort((a, b) => b.at - a.at)[0]
   // One that is queued has its turn still to come, and one the person archived stays so.

@@ -86,7 +86,7 @@ echo '{"language":"English"}' | claude plugin configure threads@claude-threads -
 ## 限制
 
 - 提醒仅出现在面板和状态栏中，不发送系统通知，也不播放声音。
-- 状态由 Claude 报告，可能有误或缺失。Claude 未报告的提问仅在位于回复最后一行时才能识别。非 auto mode 下，调用 `mcp__threads__report` 工具可能需要授权；如需免除确认，将 `"mcp__threads__report"` 加入 `~/.claude/settings.json` 的 `permissions.allow`。
+- 状态由 Claude 报告，可能有误或缺失。Claude 未报告的提问仅在位于回复最后一行时才能识别；面板中的回答尚未送达 Claude 时不识别。非 auto mode 下，调用 `mcp__threads__report` 工具可能需要授权；如需免除确认，将 `"mcp__threads__report"` 加入 `~/.claude/settings.json` 的 `permissions.allow`。
 - 仅关联 Claude 在桌面应用的主对话中创建的本地子会话，不支持云端和 SSH 会话。
 - 子会话在执行或等待时被强制终止，约 3 分钟后才显示为「已失联」。使用 1.4.7 或更早版本 mod 的子会话会保留最后的状态。
 - Side chat 仅向原对话单向同步，且仅限其打开时处于「待回答」或「无结果」状态的问题。
@@ -97,7 +97,7 @@ echo '{"language":"English"}' | claude plugin configure threads@claude-threads -
 
 以下内容已有自动化测试，但未在实际应用中确认：
 
-- 桌面应用：回复末尾未报告的提问触发的提醒；「询问结果」按钮和对话中的「查看」按钮；选择「归档会话」后，Claude 是否核对未推送的改动和遗留的工作树。
+- 桌面应用：回复末尾未报告的提问在状态栏中的提醒；Claude 是否不再重复已在面板中提出或回答的问题；「询问结果」按钮和对话中的「查看」按钮；选择「归档会话」后，Claude 是否核对未推送的改动和遗留的工作树。
 - 移动端：消息记录、对话中的卡片和消息跳转。
 - Claude Projects：coordinator 转交的任务。
 
