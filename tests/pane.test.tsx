@@ -158,7 +158,7 @@ test('a question asked after the report still needs an answer', async ($, on) =>
   }
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
   // What was cut off is not asked, and to archive there is a button.
-  await turn('发布', 'u1', '要我更新示例', 'aborted')
+  await turn('发布', 'u1', '要我更新示例页面吗？', 'aborted')
   await turn('检查', 'u2', '都好了。\n\n要归档这个会话吗？')
   expect(await ui.find({ key: 'archive-session' })).toBeDefined()
   await turn('部署', 'u3', '已部署。\n\n要我更新示例页面吗？')
